@@ -1,0 +1,64 @@
+:root {
+  /* Sampled 1:1 from krillion.io reference screenshots */
+  --sky-top: #afcfdf;
+  --sky-mid: #d0dce4;
+  --sky-low: #d8e5ea;
+  --sky-horizon: #e2ecef;
+
+  /* Ocean depth ramp */
+  --sea-0: #1d3856;
+  --sea-350: #0f2138;
+  --sea-850: #070d19;
+  --sea-2000: #040812;
+  --sea-4000: #02050b;
+
+  /* Dark translucent Krillion UI chrome */
+  --ui-card: rgba(16, 25, 42, 0.85);
+  --ui-card-deep: rgba(10, 18, 32, 0.9);
+  --ui-btn-bg: #182438;
+  --ui-btn-border: #324662;
+  --ui-cta-bg: #101a2c;
+  --ui-input-bg: rgba(10, 18, 32, 0.86);
+  --ui-scrim: rgba(6, 12, 24, 0.66);
+
+  /* Crisp text hierarchy */
+  --ink-primary: #f0f4fa;
+  --ink-secondary: #9ab0c7;
+  --ink-muted: #6b8299;
+  --ink-dim: #4c6278;
+  --ink-sky: #4a6277;
+
+  /* Signature Krillion interactive & accent colors */
+  --cyan: #5ad4e6;
+  --cyan-bright: #4cd3e8;
+  --cyan-soft: rgba(90, 212, 230, 0.35);
+  --cyan-glow: rgba(76, 211, 232, 0.32);
+
+  --accent: #f04e6e;
+  --accent-muted: #9e4259;
+  --accent-hover: #ff6280;
+  --accent-ink: #0e1728;
+  --accent-glow: rgba(240, 78, 110, 0.42);
+  --warn-echo: #e07d4b;
+
+  /* Exact Krillion rarity tier glow colors */
+  --tier-miss: #7b92aa;
+  --tier-plankton: #9ab4cc;
+  --tier-too-clever: #4ade80;
+  --tier-schooler: #52d4ee;
+  --tier-rare: #f04e6e;
+  --tier-deep-cut: #9d82ff;
+  --tier-beebillion: #ffd24a;
+
+  /* Dividers */
+  --rule-hairline: rgba(148, 163, 184, 0.22);
+  --rule-dashed: rgba(148, 163, 184, 0.26);
+
+  /* Typography */
+  --font-display: 'Silkscreen', 'VT323', 'Courier New', monospace;
+  --font-pixel: 'VT323', 'Courier New', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout measurements */
+  --ruler-width: 72px;
+}
