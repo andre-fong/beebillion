@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { APP_CONFIG } from '../data/config';
 import { MatchResult } from '../engine/matcher';
-import { GiftIcon } from './Icons';
+import { InfinityIcon } from './Icons';
 
 interface InputBarProps {
   mode: 'round' | 'gift';
@@ -39,18 +39,46 @@ export const InputBar: React.FC<InputBarProps> = ({
   } | null>(null);
   const [shaking, setShaking] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const sonarSweepRef = useRef<HTMLDivElement | null>(null);
+  const timeFillRef = useRef<HTMLDivElement | null>(null);
+
+  const isTimed = mode === 'round';
+  const isCritical = isTimed && secondsLeft <= 3;
+  const isCriticalRef = useRef(isCritical);
+  isCriticalRef.current = isCritical;
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  const isTimed = mode === 'round';
-  const isDanger = isTimed && secondsLeft <= APP_CONFIG.dangerThresholdSeconds;
+  // Continuous 360° sonar sweep (2.5s/rev normally, 5x faster 0.5s/rev at <= 3s)
+  // and smooth continuous timer bar depletion inside the same rAF loop.
+  useEffect(() => {
+    if (!isTimed) return;
+    let rafId = 0;
+    let lastMs = 0;
+    const startMs = performance.now();
+    const totalMs = totalSeconds * 1000;
+    let angle = 0;
 
-  const radius = 21;
-  const circumference = 2 * Math.PI * radius;
-  const ratio = isTimed ? Math.max(0, Math.min(1, secondsLeft / totalSeconds)) : 1;
-  const dashOffset = circumference * (1 - ratio);
+    const tick = (nowMs: number) => {
+      const dt = lastMs === 0 ? 0.016 : Math.min(0.05, (nowMs - lastMs) / 1000);
+      lastMs = nowMs;
+      const degPerSec = isCriticalRef.current ? 360 / 0.5 : 360 / 2.5;
+      angle = (angle + degPerSec * dt) % 360;
+      if (sonarSweepRef.current) {
+        sonarSweepRef.current.style.transform = `rotate(${angle}deg)`;
+      }
+      if (timeFillRef.current) {
+        const remainingRatio = Math.max(0, Math.min(1, 1 - (nowMs - startMs) / totalMs));
+        timeFillRef.current.style.width = `${remainingRatio * 100}%`;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isTimed, totalSeconds]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,29 +150,17 @@ export const InputBar: React.FC<InputBarProps> = ({
           onAnimationEnd={() => setShaking(false)}
         >
           {isTimed ? (
-            <div className="timer-ring" aria-label={`${secondsLeft} seconds remaining`}>
-              <svg viewBox="0 0 52 52">
-                <circle
-                  cx="26"
-                  cy="26"
-                  r={radius}
-                  fill="none"
-                  stroke="rgba(148, 163, 184, 0.2)"
-                  strokeWidth="2.5"
-                />
-                <circle
-                  cx="26"
-                  cy="26"
-                  r={radius}
-                  fill="none"
-                  stroke={isDanger ? '#F04E6E' : '#4CD3E8'}
-                  strokeWidth="2.5"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={dashOffset}
-                  style={{ transition: 'stroke-dashoffset 160ms linear, stroke 150ms ease' }}
-                />
-              </svg>
-              <span className={`timer-ring-num${isDanger ? ' danger' : ''}`}>
+            <div
+              className="timer-ring"
+              aria-label={`${secondsLeft} seconds remaining`}
+            >
+              <div className="timer-sonar-inner" aria-hidden="true" />
+              <div
+                ref={sonarSweepRef}
+                className="timer-sonar-sweep"
+                aria-hidden="true"
+              />
+              <span className={`timer-ring-num${isCritical ? ' danger' : ''}`}>
                 {secondsLeft}
               </span>
             </div>
@@ -154,7 +170,7 @@ export const InputBar: React.FC<InputBarProps> = ({
               style={{ '--gift-glow-color': giftGlowColor } as React.CSSProperties}
               title="Untimed Gift Prompt"
             >
-              <GiftIcon size={20} color={giftGlowColor} />
+              <InfinityIcon size={24} color={giftGlowColor} />
             </div>
           )}
 
@@ -162,7 +178,7 @@ export const InputBar: React.FC<InputBarProps> = ({
             <input
               ref={inputRef}
               type="text"
-              className={`answer-input${isDanger ? ' danger' : ''}`}
+              className={`answer-input${isCritical ? ' danger' : ''}`}
               value={value}
               onChange={handleChange}
               placeholder={placeholder}
@@ -175,8 +191,9 @@ export const InputBar: React.FC<InputBarProps> = ({
             {isTimed && (
               <div className="input-time-track" aria-hidden="true">
                 <div
-                  className={`input-time-fill${isDanger ? ' danger' : ''}`}
-                  style={{ width: `${ratio * 100}%` }}
+                  ref={timeFillRef}
+                  className={`input-time-fill${isCritical ? ' danger' : ''}`}
+                  style={{ width: '100%' }}
                 />
               </div>
             )}

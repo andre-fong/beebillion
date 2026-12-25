@@ -126,6 +126,7 @@ interface Candidate<T> {
   canonicalAnswer: string;
   entry: T;
   term: string;
+  isCanonical: boolean;
   forms: NormalizedForms;
 }
 
@@ -135,19 +136,36 @@ function matchAgainstPool<T>(raw: string, candidates: Candidate<T>[]): MatchResu
     return { kind: 'miss' };
   }
 
-  // Stage 2: Exact normalized match (canonical or alias), favoring highest tier on ties
+  // Stage 2: Exact normalized match (canonical or alias), favoring highest tier and canonical label on ties
   let bestExact: Candidate<T> | null = null;
   for (const cand of candidates) {
     if (cand.forms.all.length === 0) continue;
     const matched = inputForms.all.some((f) => cand.forms.all.includes(f));
     if (matched) {
-      if (!bestExact || TIERS[cand.tier].rank > TIERS[bestExact.tier].rank) {
+      const betterRank = !bestExact || TIERS[cand.tier].rank > TIERS[bestExact.tier].rank;
+      const sameRankCanonical =
+        bestExact !== null &&
+        TIERS[cand.tier].rank === TIERS[bestExact.tier].rank &&
+        cand.isCanonical &&
+        !bestExact.isCanonical;
+      if (betterRank || sameRankCanonical) {
         bestExact = cand;
       }
     }
   }
 
   if (bestExact) {
+    if (!bestExact.isCanonical) {
+      return {
+        kind: 'autocorrect',
+        tier: bestExact.tier,
+        canonicalAnswer: bestExact.canonicalAnswer,
+        entry: bestExact.entry,
+        matchedTerm: bestExact.term,
+        typedRaw: raw.trim(),
+        distance: 0,
+      };
+    }
     return {
       kind: 'exact',
       tier: bestExact.tier,
@@ -227,14 +245,22 @@ export function matchQuestionAnswer(raw: string, question: RelationshipQuestion)
   const candidates: Candidate<AnswerEntry>[] = [];
   for (const tier of ANSWER_TIER_ORDER) {
     for (const entry of question.answers[tier]) {
-      const terms = [entry.label, ...entry.aliases];
-      for (const term of terms) {
+      candidates.push({
+        tier,
+        canonicalAnswer: entry.label,
+        entry,
+        term: entry.label,
+        isCanonical: true,
+        forms: getNormalizedForms(entry.label),
+      });
+      for (const alias of entry.aliases) {
         candidates.push({
           tier,
           canonicalAnswer: entry.label,
           entry,
-          term,
-          forms: getNormalizedForms(term),
+          term: alias,
+          isCanonical: false,
+          forms: getNormalizedForms(alias),
         });
       }
     }
@@ -243,13 +269,23 @@ export function matchQuestionAnswer(raw: string, question: RelationshipQuestion)
 }
 
 export function matchGiftAnswer(raw: string, gift: GiftItem): MatchResult<GiftItem> {
-  const terms = [gift.canonicalAnswer, ...gift.aliases];
-  const candidates: Candidate<GiftItem>[] = terms.map((term) => ({
-    tier: gift.mappedTier,
-    canonicalAnswer: gift.canonicalAnswer,
-    entry: gift,
-    term,
-    forms: getNormalizedForms(term),
-  }));
+  const candidates: Candidate<GiftItem>[] = [
+    {
+      tier: gift.mappedTier,
+      canonicalAnswer: gift.canonicalAnswer,
+      entry: gift,
+      term: gift.canonicalAnswer,
+      isCanonical: true,
+      forms: getNormalizedForms(gift.canonicalAnswer),
+    },
+    ...gift.aliases.map((alias) => ({
+      tier: gift.mappedTier,
+      canonicalAnswer: gift.canonicalAnswer,
+      entry: gift,
+      term: alias,
+      isCanonical: false,
+      forms: getNormalizedForms(alias),
+    })),
+  ];
   return matchAgainstPool(raw, candidates);
 }

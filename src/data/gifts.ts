@@ -78,7 +78,7 @@ export const GIFTS: GiftItem[] = [
       'Hint 2: It can power two devices at once (like your phone and earbuds).',
       'Hint 3: Think "2-in-1 ________ _______" for your desk.',
     ],
-    giftNote: 'Present #1 unlocked — no more hunting for cables at your desk!',
+    giftNote: 'No more hunting for cables at your desk!',
   },
   {
     id: 'gift-airpods-case',
@@ -127,7 +127,7 @@ export const GIFTS: GiftItem[] = [
       'Hint 2: It goes around something you use for music, calls, and podcasts.',
       'Hint 3: A protective cover specifically for your AirPods!',
     ],
-    giftNote: 'Present #2 unlocked — keeping your tunes cozy and scratch-free!',
+    giftNote: 'Keeping your tunes cozy and scratch-free!',
   },
   {
     id: 'gift-mug-warmer',
@@ -180,7 +180,7 @@ export const GIFTS: GiftItem[] = [
       'Hint 2: You set your coffee or tea straight on top of it.',
       'Hint 3: It looks like a sleek coaster that heats up — a ___ ______!',
     ],
-    giftNote: 'Present #3 unlocked — zero lukewarm sips ever again.',
+    giftNote: 'Zero lukewarm sips ever again.',
   },
   {
     id: 'gift-hydroponics',
@@ -240,7 +240,7 @@ export const GIFTS: GiftItem[] = [
       'Hint 2: It uses water and built-in grow lights instead of soil.',
       'Hint 3: Think "___________ Growing System" (starts with H)!',
     ],
-    giftNote: 'Present #4 unlocked — Legendary haul! Merry Christmas, my love!',
+    giftNote: 'Legendary haul! Merry Christmas, my love!',
   },
 ];
 

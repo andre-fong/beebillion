@@ -44,15 +44,16 @@ function getKrillTarget(
       };
 
     case 'ROUND_PREVIEW': {
-      // Float to the RIGHT of the prompt box with margin, hovering as if introducing it
-      const promptCenterY =
+      // Float to the RIGHT of the prompt box with margin, aligned with the raised prompt position
+      const promptTop =
         targetDepth < 100
-          ? Math.min(240, Math.max(168, height * 0.31)) + 72
-          : height * 0.5 - 12;
+          ? Math.min(208, Math.max(150, height * 0.25))
+          : Math.min(200, Math.max(132, height * 0.24));
+      const promptCenterY = promptTop + 76;
       if (isNarrow) {
         return {
           x: width * 0.78 + Math.sin(time * 1.1) * 8,
-          y: Math.max(118, height * 0.2) + Math.cos(time * 1.4) * 6,
+          y: Math.max(108, height * 0.18) + Math.cos(time * 1.4) * 6,
         };
       }
       return {
@@ -76,7 +77,7 @@ function getKrillTarget(
       };
 
     case 'SINKING': {
-      // Float over beside the right edge of the descending answer pill
+      // Float beside the right edge of the descending pill
       const estHalfW = Math.min(220, Math.max(96, sinkingAnswer.length * 7 + 36));
       return {
         x: Math.min(width - 88, width * 0.5 + estHalfW + 30) + Math.sin(time * 2.2) * 5,
@@ -165,6 +166,11 @@ export const OceanCanvas: React.FC<OceanCanvasProps> = ({
     surfaceActive: false,
     lastReportedDepth: -1,
     lastFrameMs: 0,
+    prevPhase: 'TITLE' as GamePhase,
+    introPanActive: false,
+    introPanStartMs: 0,
+    introPanDurationMs: 2000,
+    introPanFromWaterY: 0,
     // Persistent screen-space krill state (zero teleporting!)
     krillInit: false,
     krillX: 0,
@@ -172,10 +178,6 @@ export const OceanCanvas: React.FC<OceanCanvasProps> = ({
     krillVx: 0,
     krillVy: 0,
     krillFlipX: false,
-    krillLastPhase: 'TITLE' as GamePhase,
-    krillPhaseChangedAt: 0,
-    krillTargetX: 0,
-    krillTargetY: 0,
     trailBubbles: [] as TrailBubble[],
     lastBubbleAt: 0,
   });
@@ -216,6 +218,7 @@ export const OceanCanvas: React.FC<OceanCanvasProps> = ({
       a.lastFrameMs = nowMs;
 
       let sinkVisual: ActiveSinkVisual | null = null;
+      const SINK_LINGER_MS = 950;
 
       if (s.phase === 'SINKING' && s.sinkingPayload) {
         const p = s.sinkingPayload;
@@ -223,14 +226,19 @@ export const OceanCanvas: React.FC<OceanCanvasProps> = ({
         if (a.sinkId !== sinkKey) {
           a.sinkId = sinkKey;
           a.sinkStartTime = nowMs;
-          a.sinkDurationMs = Math.min(3600, Math.max(1350, 1050 + p.depthGain * 2.5));
+          a.sinkDurationMs = Math.min(4100, Math.max(1250, 950 + p.depthGain * 3.0));
           a.crossedTierIndices.clear();
         }
 
         const elapsed = nowMs - a.sinkStartTime;
         const rawT = Math.min(1, elapsed / a.sinkDurationMs);
-        const eased = 1 - Math.pow(1 - rawT, 2.2);
+        const eased = 1 - Math.pow(1 - rawT, 1.85);
         const curDepth = p.prevDepth + (p.newDepth - p.prevDepth) * eased;
+        const speedMps =
+          rawT < 1
+            ? (p.depthGain * 1.85 * Math.pow(Math.max(0, 1 - rawT), 0.85)) /
+              (a.sinkDurationMs / 1000)
+            : 0;
         a.displayDepth = curDepth;
 
         ANSWER_TIERS.forEach((tier, idx) => {
@@ -262,10 +270,15 @@ export const OceanCanvas: React.FC<OceanCanvasProps> = ({
           promptNumber: s.sinkingPromptNumber,
           promptText: s.sinkingPromptText,
           progress: rawT,
+          elapsedSec: elapsed / 1000,
+          travelSec: a.sinkDurationMs / 1000,
+          totalSec: (a.sinkDurationMs + SINK_LINGER_MS) / 1000,
+          speedMps,
           landed: rawT >= 1,
         };
 
-        if (rawT >= 1) {
+        // Linger on the landed tier line before revealing so shorter dives don't flash by
+        if (elapsed >= a.sinkDurationMs + SINK_LINGER_MS) {
           a.sinkId = '';
           a.displayDepth = p.newDepth;
           s.onSinkComplete();
@@ -303,12 +316,40 @@ export const OceanCanvas: React.FC<OceanCanvasProps> = ({
         s.onDisplayDepthChange(roundedDepth);
       }
 
-      const titleMode = s.phase === 'TITLE' || s.phase === 'END_SUMMARY' || s.phase === 'SURFACING';
-      const waterY = titleMode
-        ? height * 0.615 - a.displayDepth * 0.12
-        : height * 0.28 - a.displayDepth * PX_PER_METER;
+      const isSurfaceView = s.phase === 'TITLE' || s.phase === 'END_SUMMARY' || s.phase === 'SURFACING';
+      const wasSurfaceView =
+        a.prevPhase === 'TITLE' || a.prevPhase === 'END_SUMMARY' || a.prevPhase === 'SURFACING';
+      if (wasSurfaceView && !isSurfaceView) {
+        a.introPanActive = true;
+        a.introPanStartMs = nowMs;
+        a.introPanFromWaterY = height * 0.615 - a.displayDepth * 0.12;
+      } else if (isSurfaceView) {
+        a.introPanActive = false;
+      }
+      a.prevPhase = s.phase;
 
-      // Persistent smooth krill floating physics with subtle reaction delay
+      const diveWaterY = height * 0.28 - a.displayDepth * PX_PER_METER;
+      let waterY: number;
+      let cameraBlend = isSurfaceView ? 0 : 1;
+
+      if (isSurfaceView) {
+        waterY = height * 0.615 - a.displayDepth * 0.12;
+      } else if (a.introPanActive) {
+        const p = Math.min(1, (nowMs - a.introPanStartMs) / a.introPanDurationMs);
+        // Smooth cubic ease-in-out pan down from surface title framing into dive framing
+        const easedPan = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        waterY = a.introPanFromWaterY + (diveWaterY - a.introPanFromWaterY) * easedPan;
+        cameraBlend = easedPan;
+        if (p >= 1) {
+          a.introPanActive = false;
+        }
+      } else {
+        waterY = diveWaterY;
+      }
+
+      const titleMode = isSurfaceView;
+
+      // Persistent smooth krill floating physics
       const desired = getKrillTarget(
         s.phase,
         width,
@@ -323,27 +364,12 @@ export const OceanCanvas: React.FC<OceanCanvasProps> = ({
         a.krillInit = true;
         a.krillX = desired.x;
         a.krillY = desired.y;
-        a.krillTargetX = desired.x;
-        a.krillTargetY = desired.y;
-        a.krillLastPhase = s.phase;
-        a.krillPhaseChangedAt = nowMs;
       } else {
-        if (a.krillLastPhase !== s.phase) {
-          a.krillLastPhase = s.phase;
-          a.krillPhaseChangedAt = nowMs;
-        }
-        // Subtle natural reaction beat before swimming toward new target
-        const delayMs = s.phase === 'SINKING' ? 60 : 130;
-        if (nowMs - a.krillPhaseChangedAt >= delayMs) {
-          a.krillTargetX = desired.x;
-          a.krillTargetY = desired.y;
-        }
-
         // Critically-damped spring steering for fluid organic glide
         const stiffness = s.phase === 'SINKING' ? 28 : 19;
         const damping = s.phase === 'SINKING' ? 9.5 : 8.2;
-        const ax = (a.krillTargetX - a.krillX) * stiffness - a.krillVx * damping;
-        const ay = (a.krillTargetY - a.krillY) * stiffness - a.krillVy * damping;
+        const ax = (desired.x - a.krillX) * stiffness - a.krillVx * damping;
+        const ay = (desired.y - a.krillY) * stiffness - a.krillVy * damping;
         a.krillVx += ax * dt;
         a.krillVy += ay * dt;
         a.krillX += a.krillVx * dt;
@@ -356,30 +382,34 @@ export const OceanCanvas: React.FC<OceanCanvasProps> = ({
           a.krillFlipX = false;
         }
 
-        // Emit hollow circular swim-trail bubbles
+        // Emit hollow circular bubbles: brisk trail while swimming, slow surfacing bubbles while idle
         const speed = Math.hypot(a.krillVx, a.krillVy);
-        const bubbleInterval = speed > 60 ? 55 : 280;
+        const isSwimming = speed > 60;
+        const bubbleInterval = isSwimming ? 55 : 820;
         if (nowMs - a.lastBubbleAt > bubbleInterval && s.phase !== 'CHEST_REVEAL') {
           a.lastBubbleAt = nowMs;
           a.trailBubbles.push({
-            x: a.krillX + (Math.random() - 0.5) * 14,
-            y: a.krillY - 6 + (Math.random() - 0.5) * 10,
-            r: 1.6 + Math.random() * 2.2,
-            alpha: speed > 60 ? 0.58 : 0.36,
-            vy: 22 + Math.random() * 18,
+            x: a.krillX + (Math.random() - 0.5) * (isSwimming ? 14 : 10),
+            y: a.krillY - 6 + (Math.random() - 0.5) * 8,
+            r: isSwimming ? 1.6 + Math.random() * 2.2 : 1.8 + Math.random() * 2.0,
+            alpha: isSwimming ? 0.58 : 0.48,
+            vy: isSwimming ? 24 + Math.random() * 18 : 32 + Math.random() * 16,
+            fadeRate: isSwimming ? 0.45 : 0.085,
+            driftPhase: Math.random() * Math.PI * 2,
           });
-          if (a.trailBubbles.length > 26) {
+          if (a.trailBubbles.length > 36) {
             a.trailBubbles.shift();
           }
         }
       }
 
-      // Advance & fade trail bubbles
+      // Advance, gently sway, and fade bubbles; pop cleanly at ocean surface
       for (let i = a.trailBubbles.length - 1; i >= 0; i--) {
         const b = a.trailBubbles[i];
         b.y -= b.vy * dt;
-        b.alpha -= 0.48 * dt;
-        if (b.alpha <= 0.02) {
+        b.x += Math.sin(time * 2.2 + b.driftPhase) * 9 * dt;
+        b.alpha -= b.fadeRate * dt;
+        if (b.alpha <= 0.02 || (waterY > 0 && b.y <= waterY + 2)) {
           a.trailBubbles.splice(i, 1);
         }
       }
@@ -405,7 +435,8 @@ export const OceanCanvas: React.FC<OceanCanvasProps> = ({
         Array.from(a.inWorldPoppedChestIds),
         sinkVisual,
         s.phase !== 'CHEST_REVEAL',
-        titleMode && a.displayDepth < 30
+        titleMode && a.displayDepth < 30,
+        cameraBlend
       );
 
       rafId = window.requestAnimationFrame(frame);

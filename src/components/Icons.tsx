@@ -24,6 +24,27 @@ export const SpeakerIcon: React.FC<{ muted: boolean }> = ({ muted }) => (
   </svg>
 );
 
+export const InfinityIcon: React.FC<{ size?: number; color?: string }> = ({
+  size = 24,
+  color = 'currentColor',
+}) => (
+  <svg
+    width={size}
+    height={Math.round((size * 14) / 24)}
+    viewBox="0 0 24 14"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M6.5 2.8C9.5 2.8 14.5 11.2 17.5 11.2A4.2 4.2 0 1 0 17.5 2.8C14.5 2.8 9.5 11.2 6.5 11.2A4.2 4.2 0 1 1 6.5 2.8Z"
+      stroke={color}
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 export const GiftIcon: React.FC<{ size?: number; color?: string }> = ({
   size = 20,
   color = 'currentColor',

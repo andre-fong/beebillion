@@ -40,12 +40,16 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
           {tierMeta.label}
         </h2>
 
-        <p className="reveal-answer">&ldquo;{payload.canonicalAnswer}&rdquo;</p>
+        <p className="reveal-answer">
+          {payload.canonicalAnswer === '–'
+            ? '–'
+            : `\u201C${payload.canonicalAnswer}\u201D`}
+        </p>
 
         <div className="reveal-points">
           {mode === 'gift' ? (
             <span style={{ color: tierMeta.color }}>
-              PRESENT UNLOCKED · +0m · NO DEPTH GAIN
+              PRESENT UNLOCKED · +0m
             </span>
           ) : payload.points > 0 ? (
             <>

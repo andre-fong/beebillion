@@ -75,7 +75,7 @@ export const App: React.FC = () => {
     return () => window.clearInterval(interval);
   }, [state.phase, state.roundNumber]);
 
-  // 25-second active round timer + urgency sonar ticks at <= 5s
+  // 25-second active round timer + 3 sonar (A-A) pings spanned across the final 5s
   useEffect(() => {
     if (state.phase !== 'ROUND_ACTIVE') {
       lastDangerTickRef.current = null;
@@ -90,8 +90,11 @@ export const App: React.FC = () => {
       const secs = Math.max(0, Math.ceil(msLeft / 1000));
       setRoundSecondsLeft(secs);
 
-      if (secs <= APP_CONFIG.dangerThresholdSeconds && secs > 0 && lastDangerTickRef.current !== secs) {
-        lastDangerTickRef.current = secs;
+      // Fire exactly 3 evenly spaced A-A sonar pings across the final 5s (~5.0s, ~3.33s, ~1.67s)
+      const sonarSlot =
+        msLeft <= 5000 && msLeft > 0 ? Math.floor((5000 - msLeft) / 1667) : -1;
+      if (sonarSlot >= 0 && sonarSlot <= 2 && lastDangerTickRef.current !== sonarSlot) {
+        lastDangerTickRef.current = sonarSlot;
         soundEngine.playTimerTick(secs);
       }
 
@@ -100,7 +103,7 @@ export const App: React.FC = () => {
         soundEngine.playTierReveal('miss');
         dispatch({ type: 'ROUND_TIMEOUT', typedRaw: liveInputRef.current });
       }
-    }, 120);
+    }, 100);
 
     return () => window.clearInterval(interval);
   }, [state.phase, state.roundNumber]);
@@ -111,9 +114,6 @@ export const App: React.FC = () => {
       soundEngine.playTierReveal(state.lastReveal.tier);
     } else if (state.phase === 'GIFT_ACCEPTED' && state.lastReveal) {
       soundEngine.playTierReveal(state.lastReveal.tier);
-    } else if (state.phase === 'CHEST_REVEAL') {
-      const gift = getGiftById(state.activeGiftId);
-      if (gift) soundEngine.playChestReveal(gift.rarity);
     } else if (state.phase === 'SURFACING') {
       soundEngine.playSurfaceAscent();
     } else if (state.phase === 'END_SUMMARY') {
@@ -172,6 +172,10 @@ export const App: React.FC = () => {
   const activeGift = getGiftById(state.activeGiftId);
   const isDanger =
     state.phase === 'ROUND_ACTIVE' && roundSecondsLeft <= APP_CONFIG.dangerThresholdSeconds;
+  const isSpotlightSink =
+    state.phase === 'SINKING' &&
+    (state.sinkingPayload?.tier === 'deepCut' ||
+      state.sinkingPayload?.tier === 'beebillion');
 
   const remainingUniquePrompts = getRemainingUniquePromptCount(state);
   const showHud =
@@ -234,6 +238,7 @@ export const App: React.FC = () => {
 
       <div className="crt-scanlines" aria-hidden="true" />
       <div className={`danger-vignette${isDanger ? ' active' : ''}`} aria-hidden="true" />
+      <div className={`sink-spotlight${isSpotlightSink ? ' active' : ''}`} aria-hidden="true" />
 
       {state.phase === 'TITLE' && (
         <TitleScreen
@@ -277,7 +282,7 @@ export const App: React.FC = () => {
       {/* Standard Round Preview & Active Input */}
       {(state.phase === 'ROUND_PREVIEW' || state.phase === 'ROUND_ACTIVE') && currentQuestion && (
         <>
-          <div className={`stage-layer${state.depthMeters < 100 ? ' shallow' : ''}`}>
+          <div className={`stage-layer prompt-stage${state.depthMeters < 100 ? ' shallow' : ''}`}>
             <PromptCard
               mode="round"
               promptNumber={state.roundNumber}
@@ -338,7 +343,7 @@ export const App: React.FC = () => {
       {/* Untimed Gift Prompt */}
       {state.phase === 'GIFT_PROMPT' && activeGift && (
         <>
-          <div className="stage-layer">
+          <div className="stage-layer prompt-stage">
             <PromptCard
               mode="gift"
               promptNumber={activeGift.order}

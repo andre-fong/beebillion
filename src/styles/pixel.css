@@ -235,6 +235,32 @@ input {
   animation: dangerPulse 0.9s ease-in-out infinite;
 }
 
+/* GPU-composited dramatic spotlight for Deep Cut & One in a Beebillion.
+   Sits above the HUD and Depth Ruler so the far sides blacken cleanly with zero canvas lag. */
+.sink-spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 32;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 260ms ease-out;
+  background: radial-gradient(
+    circle clamp(340px, 38vw, 580px) at 50% 50%,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 34%,
+    rgba(1, 3, 8, 0.58) 52%,
+    rgba(0, 2, 6, 0.9) 70%,
+    rgba(0, 1, 4, 0.985) 88%,
+    rgba(0, 0, 2, 0.996) 100%
+  );
+}
+
+.sink-spotlight.active {
+  opacity: 1;
+  transition: opacity 150ms linear;
+}
+
 .pixel-art {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -306,15 +332,7 @@ input {
   80% { transform: translateX(3px); }
 }
 
-@keyframes chestRattle {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  20% { transform: rotate(-4deg) scale(1.03); }
-  40% { transform: rotate(4deg) scale(1.05); }
-  60% { transform: rotate(-3deg) scale(1.06); }
-  80% { transform: rotate(3deg) scale(1.07); }
-}
-
-@keyframes chestRaysSpin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+@keyframes proceedPulse {
+  0%, 100% { opacity: 0.58; }
+  50% { opacity: 1; }
 }

@@ -52,7 +52,9 @@ class SoundEngine {
     type: OscillatorType = 'sine',
     volume = 0.25,
     startOffset = 0,
-    endFreq?: number
+    endFreq?: number,
+    attack = 0.012,
+    hold = 0
   ): void {
     const nodes = this.getNodes();
     if (!nodes) return;
@@ -67,8 +69,13 @@ class SoundEngine {
       osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
     }
 
+    const atkEnd = now + Math.min(attack, duration * 0.4);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(volume, now + 0.012);
+    gain.gain.linearRampToValueAtTime(volume, atkEnd);
+    if (hold > 0) {
+      const holdEnd = Math.min(now + duration * 0.85, atkEnd + hold);
+      gain.gain.setValueAtTime(volume, holdEnd);
+    }
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
     osc.connect(gain);
@@ -77,7 +84,16 @@ class SoundEngine {
     osc.stop(now + duration + 0.02);
   }
 
-  private playSplashNoise(duration = 0.35, volume = 0.16, filterFreqStart = 900, filterFreqEnd = 220): void {
+  private playSplashNoise(
+    duration = 0.35,
+    volume = 0.16,
+    filterFreqStart = 900,
+    filterFreqEnd = 220,
+    q = 1.4,
+    attack = 0.03,
+    startOffset = 0,
+    hold = 0
+  ): void {
     const nodes = this.getNodes();
     if (!nodes) return;
     const { ctx, out } = nodes;
@@ -93,14 +109,19 @@ class SoundEngine {
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'bandpass';
-    filter.Q.value = 1.4;
-    const now = ctx.currentTime;
+    filter.Q.value = q;
+    const now = ctx.currentTime + startOffset;
     filter.frequency.setValueAtTime(filterFreqStart, now);
     filter.frequency.exponentialRampToValueAtTime(Math.max(80, filterFreqEnd), now + duration);
 
+    const atkEnd = now + Math.min(attack, duration * 0.4);
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+    gain.gain.linearRampToValueAtTime(volume, atkEnd);
+    if (hold > 0) {
+      const holdEnd = Math.min(now + duration * 0.85, atkEnd + hold);
+      gain.gain.setValueAtTime(volume, holdEnd);
+    }
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
     noise.connect(filter);
@@ -110,16 +131,21 @@ class SoundEngine {
     noise.stop(now + duration + 0.02);
   }
 
+  private playDescentCue(): void {
+    // Deep, dragging bass drum + warm cymbal wash + crisp separated G5 -> C5 triangle tones
+    this.playTone(62, 0.95, 'sine', 0.34, 0, 36, 0.006, 0.06);
+    this.playTone(105, 1.05, 'sine', 0.56, 0, 44, 0.005, 0.06);
+    this.playSplashNoise(0.32, 0.2, 2400, 700, 0.65, 0.004, 0, 0.04);
+    this.playTone(783.99, 0.22, 'triangle', 0.21, 0, undefined, 0.005);
+    this.playTone(523.25, 0.44, 'triangle', 0.24, 0.215, undefined, 0.005);
+  }
+
   public playBeginDescent(): void {
-    this.playTone(392, 0.18, 'triangle', 0.22, 0.0);
-    this.playTone(523.25, 0.2, 'triangle', 0.24, 0.08);
-    this.playTone(659.25, 0.32, 'sine', 0.25, 0.16);
-    this.playSplashNoise(0.45, 0.18, 1200, 180);
+    this.playDescentCue();
   }
 
   public playDescendClick(): void {
-    this.playTone(523.25, 0.09, 'triangle', 0.18, 0);
-    this.playTone(783.99, 0.14, 'sine', 0.2, 0.055);
+    this.playDescentCue();
   }
 
   public playPreviewTick(secondsLeft: number): void {
@@ -127,12 +153,11 @@ class SoundEngine {
     this.playTone(freq, 0.07, 'sine', 0.11, 0);
   }
 
-  public playTimerTick(secondsLeft: number): void {
-    // Rising urgency sonar tick during final 5 seconds
-    const pitchMap: Record<number, number> = { 5: 560, 4: 620, 3: 700, 2: 790, 1: 920 };
-    const f = pitchMap[secondsLeft] ?? 560;
-    this.playTone(f, 0.085, 'sine', 0.22, 0, f * 0.92);
-    this.playTone(f * 1.5, 0.05, 'triangle', 0.06, 0.005);
+  public playTimerTick(_secondsLeft: number): void {
+    // Verified against reference/krillion-no-answer-and-running-out-of-time.mp4:
+    // crisp double sonar ping (identical A5 = 880Hz pure sine notes, quiet echo second hit)
+    this.playTone(880, 0.08, 'sine', 0.28, 0, undefined, 0.003);
+    this.playTone(880, 0.065, 'sine', 0.12, 0.125, undefined, 0.003);
   }
 
   public playRejectEcho(): void {
@@ -148,17 +173,18 @@ class SoundEngine {
   }
 
   public playSubmitDrop(): void {
-    // Water drop bubble sweep on valid submit
-    this.playTone(540, 0.22, 'sine', 0.22, 0, 175);
-    this.playSplashNoise(0.24, 0.09, 680, 240);
+    // Verified against reference/krillion-{deep-cut,schooler,plankton,rare}.mp4:
+    // crisp 1150Hz sine confirm ping -> 1150Hz bell + deep 300->158Hz sine plunge + water rush
+    this.playTone(1150, 0.095, 'sine', 0.22, 0, undefined, 0.003);
+    this.playTone(1150, 0.38, 'sine', 0.24, 0.065, undefined, 0.004);
+    this.playTone(300, 0.5, 'sine', 0.32, 0.065, 158, 0.005);
+    this.playSplashNoise(0.28, 0.12, 2400, 600, 1.2, 0.025, 0.065);
   }
 
-  public playThresholdCross(tierIndex: number): void {
-    // Pitch-ascending bloop at each horizontal dashed tier line crossed
-    const freqs = [330, 392, 440, 523.25, 659.25, 783.99];
-    const base = freqs[Math.min(freqs.length - 1, Math.max(0, tierIndex))];
-    this.playTone(base, 0.12, 'sine', 0.2, 0, base * 1.18);
-    this.playTone(base * 2, 0.08, 'sine', 0.05, 0.01);
+  public playThresholdCross(_tierIndex: number): void {
+    // Verified against reference/krillion-deep-cut.mp4 (all 5 crossings identical):
+    // crisp upward triangle bubble-pop chirp ~720Hz -> 1380Hz over 65ms
+    this.playTone(720, 0.065, 'triangle', 0.23, 0, 1380, 0.004);
   }
 
   public playTierReveal(tier: TierId): void {
@@ -206,6 +232,15 @@ class SoundEngine {
     this.playTone(880, 0.22, 'sine', 0.16, 0);
     this.playTone(1174.66, 0.28, 'sine', 0.14, 0.06);
     this.playTone(1760, 0.35, 'sine', 0.08, 0.12);
+  }
+
+  public playChestCrack(crackNumber: 1 | 2 | 3): void {
+    const pitches = { 1: 440, 2: 554.37, 3: 659.25 };
+    const base = pitches[crackNumber];
+    this.playSplashNoise(0.11, 0.12 + crackNumber * 0.03, 1100 + crackNumber * 280, 420);
+    this.playTone(180 + crackNumber * 35, 0.12, 'triangle', 0.14 + crackNumber * 0.03, 0, 90);
+    this.playTone(base, 0.24, 'sine', 0.11 + crackNumber * 0.03, 0.02, base * 1.08);
+    this.playTone(base * 1.5, 0.22, 'sine', 0.06 + crackNumber * 0.02, 0.04);
   }
 
   public playChestReveal(rarity: GiftRarity): void {

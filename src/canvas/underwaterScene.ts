@@ -4,6 +4,7 @@ import { ANSWER_TIERS, TIERS, TierId } from '../data/tiers';
 import {
   drawKrill,
   drawPixelJellyfish,
+  drawSchoolerFishSprite,
   drawSilhouetteFish,
   drawTreasureChest,
   hexToRgba,
@@ -16,6 +17,8 @@ export interface TrailBubble {
   r: number;
   alpha: number;
   vy: number;
+  fadeRate: number;
+  driftPhase: number;
 }
 
 export interface KrillVisualState {
@@ -35,6 +38,10 @@ export interface ActiveSinkVisual {
   promptNumber: number;
   promptText: string;
   progress: number;
+  elapsedSec: number;
+  travelSec: number;
+  totalSec: number;
+  speedMps: number;
   landed: boolean;
 }
 
@@ -81,8 +88,32 @@ export function sampleWaterColors(depth: number): { top: string; bottom: string 
   };
 }
 
-// Vertical world scale (pixels per meter)
-export const PX_PER_METER = 0.85;
+// Cached tiny offscreen inner glow stamps (avoids per-frame full-screen radial gradient lag)
+const cachedGlowStamps = new Map<string, HTMLCanvasElement>();
+
+function getGlowStamp(key: string, stops: [number, string][]): HTMLCanvasElement | null {
+  if (typeof document === 'undefined') return null;
+  const existing = cachedGlowStamps.get(key);
+  if (existing) return existing;
+  const size = 256;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const gctx = c.getContext('2d');
+  if (!gctx) return null;
+  const half = size / 2;
+  const grad = gctx.createRadialGradient(half, half, 8, half, half, half);
+  for (const [offset, color] of stops) {
+    grad.addColorStop(offset, color);
+  }
+  gctx.fillStyle = grad;
+  gctx.fillRect(0, 0, size, size);
+  cachedGlowStamps.set(key, c);
+  return c;
+}
+
+// Vertical world scale (pixels per meter) — stretched so deep dives visibly travel farther down
+export const PX_PER_METER = 1.8;
 
 interface SeaProp {
   depth: number;
@@ -282,7 +313,8 @@ export function drawUnderwaterScene(
   inWorldPoppedChestIds: string[],
   sinkVisual: ActiveSinkVisual | null,
   showKrill: boolean,
-  titleMode: boolean
+  titleMode: boolean,
+  cameraBlend = titleMode ? 0 : 1
 ): void {
   const startY = Math.max(0, waterY);
   if (startY >= height) return;
@@ -347,7 +379,7 @@ export function drawUnderwaterScene(
     }
   }
 
-  const anchorY = titleMode ? waterY : height * 0.5;
+  const anchorY = titleMode ? waterY : lerp(waterY, height * 0.5, cameraBlend);
   const depthToY = (d: number) => anchorY + (d - displayDepth) * PX_PER_METER;
 
   // Rich multi-tone stepped pixel-art canyon cliff walls (from 300m down forever)
@@ -453,7 +485,7 @@ export function drawUnderwaterScene(
 
     if (prop.kind === 'fish') {
       const fx = (((prop.xFrac + time * prop.speed * prop.dir) % 1) + 1) % 1;
-      drawSilhouetteFish(ctx, Math.round(fx * width), Math.round(sy), prop.size, prop.color, prop.dir < 0);
+      drawSilhouetteFish(ctx, Math.round(fx * width), Math.round(sy), prop.size, prop.color, prop.dir > 0);
     } else if (prop.kind === 'jelly') {
       const jx = prop.xFrac * width + Math.sin(time * 0.7 + prop.depth) * 14;
       drawPixelJellyfish(ctx, Math.round(jx), Math.round(sy), prop.size, prop.color, time);
@@ -475,13 +507,13 @@ export function drawUnderwaterScene(
   }
 
   // Ambient rising hollow circular bubbles throughout ocean column
-  if (!titleMode) {
+  if (!titleMode && cameraBlend > 0.02) {
     for (let i = 0; i < 20; i++) {
       const bx = ((i * 173 + 60) % Math.max(200, width - 90)) + 25 + Math.sin(time * 1.2 + i) * 10;
       const by = height - ((time * (28 + (i % 4) * 10) + i * 97) % (height + 40));
       if (by < startY + 6) continue;
       const r = 2 + (i % 3);
-      ctx.strokeStyle = 'rgba(180, 215, 240, 0.3)';
+      ctx.strokeStyle = `rgba(180, 215, 240, ${0.3 * cameraBlend})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(bx, by, r, 0, Math.PI * 2);
@@ -551,19 +583,65 @@ export function drawUnderwaterScene(
     }
   }
 
-  // Sinking Sequence: soft radial spotlight, fading ghost prompt, dashed tier lines & notched pill
+  // Sinking Sequence: tier-specific effects, spotlight & notched pill
   if (sinkVisual) {
     const startDepth = sinkVisual.prevDepth;
     const targetDepth = sinkVisual.newDepth;
+    const pillX = width * 0.5;
+    const pillY = anchorY;
+    const pillTierColor = TIERS[sinkVisual.tier].color;
 
-    // Soft radial vignette spotlight matching Screenshot 10.52.56 PM
-    const spotR = Math.max(240, Math.min(width * 0.42, 460));
-    const spot = ctx.createRadialGradient(width * 0.5, anchorY, 24, width * 0.5, anchorY, spotR);
-    spot.addColorStop(0, 'rgba(30, 56, 86, 0.25)');
-    spot.addColorStop(0.65, 'rgba(5, 10, 20, 0.16)');
-    spot.addColorStop(1, 'rgba(2, 5, 12, 0.68)');
-    ctx.fillStyle = spot;
-    ctx.fillRect(0, startY, width, height - startY);
+    // Inner pool behind the pill (outer dramatic darkness runs on a GPU CSS overlay .sink-spotlight)
+    if (sinkVisual.tier === 'deepCut') {
+      const spotIn = Math.min(1, sinkVisual.elapsedSec / 0.15);
+      const stamp = getGlowStamp('deepCutPool', [
+        [0, 'rgba(98, 192, 240, 0.28)'],
+        [0.42, 'rgba(42, 104, 154, 0.14)'],
+        [1, 'rgba(0, 0, 0, 0)'],
+      ]);
+      if (stamp) {
+        const size = Math.min(width, height) * 0.52;
+        ctx.save();
+        ctx.globalAlpha = spotIn;
+        ctx.drawImage(stamp, pillX - size / 2, pillY - 12 - size / 2, size, size);
+        ctx.restore();
+      }
+    } else if (sinkVisual.tier === 'beebillion') {
+      const spotIn = Math.min(1, sinkVisual.elapsedSec / 0.15);
+      const stamp = getGlowStamp('beebillionPool', [
+        [0, 'rgba(255, 210, 74, 0.2)'],
+        [0.45, 'rgba(255, 190, 60, 0.08)'],
+        [1, 'rgba(0, 0, 0, 0)'],
+      ]);
+      if (stamp) {
+        const size = Math.min(width, height) * 0.5;
+        ctx.save();
+        ctx.globalAlpha = spotIn;
+        ctx.drawImage(stamp, pillX - size / 2, pillY - size / 2, size, size);
+        ctx.restore();
+      }
+    } else {
+      const stamp = getGlowStamp('normalPool', [
+        [0, 'rgba(30, 56, 86, 0.18)'],
+        [0.6, 'rgba(10, 20, 36, 0.08)'],
+        [1, 'rgba(0, 0, 0, 0)'],
+      ]);
+      if (stamp) {
+        const size = Math.min(width * 0.9, 900);
+        ctx.drawImage(stamp, pillX - size / 2, pillY - size / 2, size, size);
+      }
+    }
+
+    // Brief colored screen flash on submission for Too Clever (orange-brown) & Rare (red)
+    if (sinkVisual.tier === 'tooClever' && sinkVisual.elapsedSec < 0.44) {
+      const flashA = Math.max(0, 1 - sinkVisual.elapsedSec / 0.44) * 0.3;
+      ctx.fillStyle = `rgba(232, 145, 58, ${flashA})`;
+      ctx.fillRect(0, 0, width, height);
+    } else if (sinkVisual.tier === 'rare' && sinkVisual.elapsedSec < 0.44) {
+      const flashA = Math.max(0, 1 - sinkVisual.elapsedSec / 0.44) * 0.3;
+      ctx.fillStyle = `rgba(240, 78, 110, ${flashA})`;
+      ctx.fillRect(0, 0, width, height);
+    }
 
     // Fading ghost of previous prompt card scrolling upward as the answer drops out
     if (sinkVisual.progress < 0.72) {
@@ -590,9 +668,6 @@ export function drawUnderwaterScene(
         ctx.restore();
       }
     }
-
-    // Answer tier is known immediately on submit (mirrors krillion.io!)
-    const pillTierColor = TIERS[sinkVisual.tier].color;
 
     // Horizontal dashed rarity threshold lines
     ctx.save();
@@ -622,9 +697,74 @@ export function drawUnderwaterScene(
     }
     ctx.restore();
 
-    // Rising hollow bubble stream & sparkling dust tinted to final tier color
-    const pillX = width * 0.5;
-    const pillY = anchorY;
+    // Rare: occasional dark-red puffs of smoke ascending behind the descending pill
+    if (sinkVisual.tier === 'rare') {
+      const puffTimes = [0.08, 0.48, 0.9, 1.32, 1.76, 2.2];
+      for (let i = 0; i < puffTimes.length; i++) {
+        const age = sinkVisual.elapsedSec - puffTimes[i];
+        if (age < 0 || age > 1.15) continue;
+        const life = age / 1.15;
+        const side = i % 2 === 0 ? -1 : 1;
+        const px = pillX + side * (16 + (i % 3) * 18) + Math.sin(age * 3.1 + i) * 12;
+        const py = pillY - 24 - age * 215;
+        const r = 14 + life * 34;
+        const a = Math.sin(Math.min(1, life) * Math.PI) * 0.42;
+        const sg = ctx.createRadialGradient(px, py, r * 0.12, px, py, r);
+        sg.addColorStop(0, `rgba(170, 22, 42, ${a})`);
+        sg.addColorStop(0.55, `rgba(210, 42, 68, ${a * 0.52})`);
+        sg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Too Clever: fast blue pixel fish darting diagonally along two crossing X paths (no visible line)
+    if (sinkVisual.tier === 'tooClever') {
+      const diagLen = Math.hypot(width, height);
+      const angleBR = Math.atan2(height, width);
+      const angleBL = -Math.atan2(height, width);
+      const fishCount = 7;
+
+      for (let stream = 0; stream < 2; stream++) {
+        const goRight = stream === 0;
+        const rot = goRight ? angleBR : angleBL;
+        for (let i = 0; i < fishCount; i++) {
+          const startAt = 0.04 + i * 0.075 + stream * 0.03;
+          const dur = 0.62;
+          const p = (sinkVisual.elapsedSec - startAt) / dur;
+          if (p < -0.05 || p > 1.12) continue;
+
+          // Perpendicular school spread around the diagonal
+          const spread = ((i % 3) - 1) * 34 + (i % 2 === 0 ? -12 : 12);
+          const nx = -height / diagLen;
+          const ny = width / diagLen;
+          const baseX = goRight ? p * width : (1 - p) * width;
+          const baseY = p * height;
+          const fx = baseX + nx * spread;
+          const fy = baseY + ny * spread;
+
+          // Short fading cyan motion trail behind each fish
+          const tailDist = 64;
+          const tx = fx - ((goRight ? width : -width) / diagLen) * tailDist;
+          const ty = fy - (height / diagLen) * tailDist;
+          const tg = ctx.createLinearGradient(tx, ty, fx, fy);
+          tg.addColorStop(0, 'rgba(82, 212, 238, 0)');
+          tg.addColorStop(1, 'rgba(130, 224, 248, 0.42)');
+          ctx.strokeStyle = tg;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(fx, fy);
+          ctx.stroke();
+
+          drawSchoolerFishSprite(ctx, fx, fy, 2.8, !goRight, rot, 0.96);
+        }
+      }
+    }
+
+    // Rising hollow bubble stream & sparkling dust tinted to final tier color (consistent speed across all tiers)
     for (let i = 0; i < 16; i++) {
       const by = pillY - 26 - ((i * 15 + time * 110) % 130);
       const bx = pillX + Math.sin(time * 4.5 + i * 1.4) * (8 + (i % 5) * 4);
@@ -640,19 +780,67 @@ export function drawUnderwaterScene(
       }
     }
 
-    // Fish-swim wiggle rotating around bottom-center midpoint, settling smoothly on landing
-    const damp = Math.max(0, 1 - Math.pow(sinkVisual.progress, 2.4));
-    const wiggleAngle = Math.sin(time * 9.5) * 0.11 * damp;
+    // Plankton: slow continuous buoy-like wobble in place (no horizontal sway)
+    // Schooler: rapid fish-swim wiggle with integrated ease-in-out speed curve (faster mid-dive, slows at end)
+    // Other tiers: subtle damped swim wiggle
+    let wiggleAngle: number;
+    if (sinkVisual.tier === 'plankton') {
+      wiggleAngle = Math.sin(sinkVisual.elapsedSec * 2.6) * 0.26;
+    } else if (sinkVisual.tier === 'schooler') {
+      const u = Math.min(1, sinkVisual.progress);
+      const travel = Math.max(0.01, sinkVisual.travelSec);
+      const wMin = 4;
+      const wMax = 34;
+      const sinPi = Math.sin(Math.PI * u);
+      const burst = sinPi * sinPi * sinPi * sinPi; // Tight bell curve: brief rapid burst mid-dive
+      const integral =
+        (3 / 8) * u -
+        Math.sin(2 * Math.PI * u) / (4 * Math.PI) +
+        Math.sin(4 * Math.PI * u) / (32 * Math.PI);
+      const travelPhase = travel * (wMin * u + (wMax - wMin) * integral);
+      const lingerPhase = Math.max(0, sinkVisual.elapsedSec - travel) * wMin;
+      const amp = 0.03 + burst * 0.065;
+      wiggleAngle = Math.sin(travelPhase + lingerPhase) * amp;
+    } else {
+      wiggleAngle = Math.sin(sinkVisual.elapsedSec * 3.8) * 0.08;
+    }
+
+    // Gentle vertical bob throughout the descent and linger (starts at 0 for no jump)
+    const bobY = Math.sin(sinkVisual.elapsedSec * 2.0) * 5;
 
     // Pixel-notched dark answer pill colored immediately with known final tier
     drawNotchedAnswerPill(
       ctx,
       pillX,
-      pillY,
+      pillY + bobY,
       `"${sinkVisual.canonicalAnswer.toUpperCase()}" ▼`,
       pillTierColor,
       wiggleAngle
     );
+
+    // Schooler: smaller cyan fish rendered ABOVE the descending prompt pill
+    if (sinkVisual.tier === 'schooler') {
+      const schoolFish = [
+        { ox: -124, oy: -40, s: 1.55 },
+        { ox: -108, oy: 12, s: 1.7 },
+        { ox: 106, oy: -34, s: 1.5 },
+        { ox: 122, oy: 16, s: 1.65 },
+        { ox: -52, oy: 22, s: 1.65 },
+        { ox: 44, oy: 20, s: 1.55 },
+        { ox: 88, oy: 4, s: 1.5 },
+      ];
+      const enter = Math.min(1, sinkVisual.elapsedSec / 0.28);
+      const slide = 1 - Math.pow(1 - enter, 2.4);
+      const alpha = enter * (sinkVisual.landed ? 0.92 : 1);
+      for (let i = 0; i < schoolFish.length; i++) {
+        const f = schoolFish[i];
+        const spreadFactor = 1.35 - slide * 0.35;
+        const fx = pillX + f.ox * spreadFactor + Math.sin(time * 2.8 + i * 1.3) * 8;
+        const fy = pillY + f.oy + Math.cos(time * 3.6 + i * 1.7) * 7;
+        const tilt = Math.sin(time * 3.8 + i) * 0.08;
+        drawSchoolerFishSprite(ctx, fx, fy, f.s, false, tilt, alpha);
+      }
+    }
   }
 
   // Persistent smoothly-floating krill drawn above water/spotlight so it never teleports

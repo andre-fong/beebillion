@@ -479,7 +479,9 @@ export const EndSummary: React.FC<EndSummaryProps> = ({
                   <div className="catch-main">
                     <div className="catch-prompt-eyebrow">{rec.promptText}</div>
                     <div className="catch-answer-line">
-                      {rec.tier === 'miss' ? `“${rec.canonicalAnswer}”` : rec.canonicalAnswer}
+                      {rec.tier === 'miss' && rec.canonicalAnswer !== '–'
+                        ? `“${rec.canonicalAnswer}”`
+                        : rec.canonicalAnswer}
                     </div>
                     {rec.note && rec.tier !== 'miss' && (
                       <div className="catch-note-sub">{rec.note}</div>

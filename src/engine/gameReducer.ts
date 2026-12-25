@@ -286,7 +286,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         prevDepth: state.depthMeters,
         newDepth: state.depthMeters,
         tier: 'miss',
-        canonicalAnswer: action.typedRaw.trim() || 'time ran out',
+        canonicalAnswer: action.typedRaw.trim() || '–',
         typedRaw: action.typedRaw,
         points: 0,
         depthGain: 0,

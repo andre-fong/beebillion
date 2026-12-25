@@ -53,10 +53,10 @@ export const TIERS: Record<TierId, TierMeta> = {
     shortLabel: 'TOO CLEVER',
     points: 15,
     depthMeters: 150,
-    color: '#4ADE80',
-    inkColor: '#4ADE80',
+    color: '#E8913A',
+    inkColor: '#E8913A',
     tagline: 'The obvious obscure pick — we all thought of it.',
-    emoji: '🟩',
+    emoji: '🪝',
     rank: 2,
   },
   schooler: {
