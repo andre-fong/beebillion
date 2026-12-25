@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GIFTS } from '../../data/gifts';
 import { QUESTIONS } from '../../data/questions';
 import {
@@ -26,6 +26,10 @@ describe('Chest Threshold Crossing Detection', () => {
 });
 
 describe('Game State Machine Flow', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('plays through chest crossing -> chest reveal -> untimed gift -> 0m gain -> resume', () => {
     let s = createInitialState();
     s = gameReducer(s, { type: 'BEGIN_DESCENT' });
@@ -157,6 +161,63 @@ describe('Game State Machine Flow', () => {
     s = gameReducer(s, { type: 'ADVANCE_AFTER_REVEAL' });
     expect(s.phase).toBe('SURFACING');
     expect(s.allPromptsExhausted).toBe(true);
+  });
+
+  it('randomizes question order while visiting every question once before recycling', () => {
+    // Always pick j = 0 in Fisher-Yates so the shuffle is deterministic and non-sequential
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+
+    let s = gameReducer(createInitialState(), { type: 'BEGIN_DESCENT' });
+    const allIds = QUESTIONS.map((q) => q.id);
+    const initialOrder = [s.currentQuestionId!, ...s.questionQueue];
+
+    expect(initialOrder).toHaveLength(allIds.length);
+    expect(new Set(initialOrder).size).toBe(allIds.length);
+    expect(initialOrder).not.toEqual(allIds);
+
+    // Step through every unique question with 0-pt misses (staying < 8,000m)
+    const seen: string[] = [];
+    for (let i = 0; i < allIds.length; i++) {
+      expect(s.phase).toBe('ROUND_PREVIEW');
+      expect(s.currentQuestionId).toBeTruthy();
+      seen.push(s.currentQuestionId!);
+      s = gameReducer(s, { type: 'PREVIEW_COMPLETE' });
+      s = gameReducer(s, { type: 'ROUND_TIMEOUT', typedRaw: '' });
+      s = gameReducer(s, { type: 'ADVANCE_AFTER_REVEAL' });
+    }
+
+    expect(seen).toHaveLength(allIds.length);
+    expect(new Set(seen).size).toBe(allIds.length);
+
+    // After exhausting all unique questions before 8,000m, it recycles without repeating immediately
+    expect(s.phase).toBe('ROUND_PREVIEW');
+    expect(s.currentQuestionId).not.toBe(seen[seen.length - 1]);
+    expect(allIds).toContain(s.currentQuestionId);
+  });
+
+  it('shuffles remaining unplayed questions on Continue Playing without repeating played ones', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+
+    const playedSubset = QUESTIONS.slice(0, 5).map((q) => q.id);
+    const expectedRemaining = QUESTIONS.slice(5).map((q) => q.id);
+
+    let s = createInitialState();
+    s = {
+      ...s,
+      phase: 'END_SUMMARY',
+      depthMeters: 8200,
+      score: 820,
+      openedGiftIds: GIFTS.map((g) => g.id),
+      playedQuestionIds: playedSubset,
+    };
+
+    s = gameReducer(s, { type: 'CONTINUE_PLAYING' });
+    const continueOrder = [s.currentQuestionId!, ...s.questionQueue];
+
+    expect(continueOrder).toHaveLength(expectedRemaining.length);
+    expect(new Set(continueOrder).size).toBe(expectedRemaining.length);
+    expect(continueOrder.every((id) => !playedSubset.includes(id))).toBe(true);
+    expect(continueOrder).not.toEqual(expectedRemaining);
   });
 
   it('normalizes mid-sink persisted states cleanly', () => {

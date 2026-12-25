@@ -99,15 +99,24 @@ export function findTriggeredGift(
   return crossed ? crossed.id : null;
 }
 
+function shuffleIds(ids: string[]): string[] {
+  const result = [...ids];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
 function getAllQuestionIds(): string[] {
-  return QUESTIONS.map((q) => q.id);
+  return shuffleIds(QUESTIONS.map((q) => q.id));
 }
 
 /**
  * Computes a refill queue when a player somehow exhausts all unique prompts
- * before reaching 8,000m (prioritizes missed or lowest-scoring prompts).
+ * before reaching 8,000m (prioritizes missed or lowest-scoring prompts, breaking ties randomly).
  */
-function buildRecycleQueue(history: RoundRecord[]): string[] {
+function buildRecycleQueue(history: RoundRecord[], lastQuestionId: string | null = null): string[] {
   const bestScoreByQ = new Map<string, number>();
   for (const q of QUESTIONS) {
     bestScoreByQ.set(q.id, -1);
@@ -120,9 +129,14 @@ function buildRecycleQueue(history: RoundRecord[]): string[] {
       }
     }
   }
-  return [...QUESTIONS]
-    .sort((a, b) => (bestScoreByQ.get(a.id) ?? -1) - (bestScoreByQ.get(b.id) ?? -1))
-    .map((q) => q.id);
+  const recycled = shuffleIds(QUESTIONS.map((q) => q.id)).sort(
+    (a, b) => (bestScoreByQ.get(a) ?? -1) - (bestScoreByQ.get(b) ?? -1)
+  );
+  if (lastQuestionId && recycled.length > 1 && recycled[0] === lastQuestionId) {
+    const [first, ...rest] = recycled;
+    return [...rest, first];
+  }
+  return recycled;
 }
 
 function pullNextQuestion(state: GameState): {
@@ -137,9 +151,15 @@ function pullNextQuestion(state: GameState): {
       // During Continue Playing, end cleanly once every unique prompt is done
       return { nextQuestionId: null, nextQueue: [], exhausted: true };
     }
-    if (state.openedGiftIds.length < GIFTS.length) {
+    const played = new Set(state.playedQuestionIds);
+    const remainingUnplayed = QUESTIONS.map((q) => q.id).filter(
+      (id) => !played.has(id) && id !== state.currentQuestionId
+    );
+    if (remainingUnplayed.length > 0) {
+      queue = shuffleIds(remainingUnplayed);
+    } else if (state.openedGiftIds.length < GIFTS.length) {
       // Before 8,000m, recycle missed/lowest-scoring prompts so all 4 chests stay reachable
-      queue = buildRecycleQueue(state.history);
+      queue = buildRecycleQueue(state.history, state.currentQuestionId);
     } else {
       return { nextQuestionId: null, nextQueue: [], exhausted: true };
     }
@@ -508,9 +528,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
 
     case 'CONTINUE_PLAYING': {
-      const remainingUnplayed = QUESTIONS.filter(
-        (q) => !state.playedQuestionIds.includes(q.id)
-      ).map((q) => q.id);
+      const remainingUnplayed = shuffleIds(
+        QUESTIONS.filter((q) => !state.playedQuestionIds.includes(q.id)).map((q) => q.id)
+      );
 
       if (remainingUnplayed.length === 0) {
         return {

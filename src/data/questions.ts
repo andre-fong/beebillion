@@ -488,11 +488,12 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Unskippable ads", "youtube ads", "double ads", "long commercials", "pop up ads", "mid roll ads", "forced commercials", "ad interruptions"),
         e("Slow Wi-Fi", "buffering", "lagging internet", "dropping connection", "high ping", "bad signal", "dead zone", "freezing video"),
         e("Wet socks", "stepping in water", "damp socks", "soggy feet", "kitchen puddle socks", "soaked ankle", "drenched socks", "moist footwear"),
-        e("Bad parking", "parking over the line", "taking two spots", "crooked parking", "double parked", "blocking spots", "awful park job", "parking sideways"),
         e("Last-minute cancellations", "flaking", "bailing on plans", "cancelling last second", "raincheck last minute", "ghosting hangouts", "breaking plans", "no-show friends"),
         e("Blocking escalators", "standing at top of stairs", "stopping in doorways", "crowding escalator exit", "not moving aside", "blocking the walkway", "freezing in entrance", "stopping abruptly"),
       ],
       schooler: [
+        e("Bad parking", "parking over the line", "taking two spots", "crooked parking", "double parked", "blocking spots", "awful park job", "parking sideways"),
+        e("Dirty hands", "icky hands", "dirty hands and no sink", "dirty hands and no washroom", "crumby hands", "slimy hands", "hands are dirty"),
         e("Cutting in line", "queue jumping", "budging", "skipping the queue", "line cutter", "pushing ahead", "stealing my spot", "jumping ahead"),
         e("Unreturned shopping carts", "stray carts", "loose trolleys", "cart in parking spot", "leaving carts out", "abandoned carts", "cart laziness", "blocking spaces with cart"),
         e("Sidewalk human wall", "walking side by side", "taking whole path", "group blocking sidewalk", "horizontal walkers", "four abreast", "hogging walkway", "spread out walkers"),
@@ -512,6 +513,8 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("No door thank you", "not holding door", "dropping door in face", "ignoring held door", "zero courtesy", "slamming door behind", "walking through unthanked", "ungrateful passerby"),
       ],
       deepCut: [
+        e("No more tissues", "out of tissues", "no tissues", "ran out of tissues", "no tp", "no toilet paper", "no more toilet paper", "ran out of toilet paper", "no kleenex"),
+        e("Lukewarm water", "warm water", "water is lukewarm", "water isn't cold", "room temperature water", "room temp water"),
         e("Software crashing", "davinci resolve crash", "losing unsaved edits", "frozen timeline", "corrupted project file", "app crash no autosave", "force quit loss", "spinning beach ball"),
         e("Too many browser tabs", "hundred chrome tabs", "unclosed tabs", "tab hoarding", "tiny favicon tabs", "ram eating browser", "messy desktop icons", "chaotic bookmarks"),
         e("No merge wave", "unthankful merging", "zero hazard blink", "ignoring let in", "rude lane switch", "no courtesy wave", "entitled merger", "unacknowledged kindness"),
@@ -535,121 +538,45 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Google Maps", "gmaps", "maps", "navigation", "gps app", "google nav", "directions app", "map app"),
       ],
       tooClever: [
-        e("ChatGPT", "openai", "gpt", "gpt app", "chatgpt voice", "openai app", "chatgpt mobile", "ai chatbot"),
+        e("Google Wallet", "wallet", "credit card", "wallet app", "mobile wallet"),
+        e("Honkai: Star Rail", "honkai", "star rail", "honkai game", "star rail game", "gacha game", "gacha app", "gacha"),
+        e("Firefox", "firefox browser", "firefox adblock"),
         e("Gemini", "google gemini", "bard", "gemini app", "gemini live", "google ai", "gemini mobile", "deepmind chat"),
-        e("Claude", "anthropic", "claude ai", "claude app", "sonnet app", "opus chat", "claude mobile", "anthropic chat"),
-        e("X", "twitter", "x app", "tweets", "bird app", "elon app", "tweeting", "timeline app"),
-        e("WhatsApp", "wa", "whatsapp chat", "meta messenger green", "group chats green", "voice notes wa", "whatsapp call", "green chat bubble", "wa status"),
-        e("Snapchat", "snap", "sc", "snap map", "streaks", "snaps", "yellow ghost app", "snap stories"),
         e("Camera", "iphone camera", "photo app", "video recorder", "selfie cam", "camera lens", "shutter app", "default camera"),
         e("Photos", "apple photos", "google photos", "camera roll", "gallery", "photo library", "album app", "memories app"),
-        e("Uber Eats", "food delivery", "takeout app", "uber food", "eating delivery", "late night eats", "eats app"),
       ],
       schooler: [
+        e("Tesla", "tesla app", "tesla mobile app", "ev app", "tesla charging", "tesla car"),
         e("Gmail", "google mail", "email", "inbox", "mail app", "google email", "work email", "email client", "gmail inbox"),
-        e("Twitch", "twitch tv", "livestreams", "streamers", "purple stream app", "twitch chat", "pog app", "live gaming"),
         e("Amazon", "amzn", "prime shopping", "amazon shopping", "package tracker", "online store app", "smile box app", "cart app"),
-        e("Notes", "apple notes", "notepad", "memo app", "checklist app", "jot app", "todo notes", "yellow pad app"),
+        e("Keep Notes", "notes", "google keep", "keep", "notepad", "memo app", "checklist app", "jot app", "todo notes", "yellow pad app"),
         e("Calendar", "google calendar", "gcal", "apple calendar", "schedule app", "planner app", "ical", "agenda app"),
         e("Clock", "alarms", "timer", "stopwatch", "snooze app", "world clock", "wake up alarm", "countdown app"),
         e("Weather", "weather app", "forecast", "weather network", "rain radar", "temperature app", "apple weather", "uv index app"),
-        e("FaceTime", "ft", "video call", "apple video", "audio call", "facetime audio", "video chat", "phone call app"),
       ],
       rare: [
-        e("Grok", "xai", "grok ai", "x chatbot", "grok app", "elon ai", "grok mobile", "grok search"),
-        e("Kobo", "rakuten kobo", "kobo books", "ebook app", "kobo reading", "epub app", "digital library app", "kobo mobile"),
+        e("Google Rewards", "rewards app", "rewards", "survey app", "google survey", "google receipt upload", "survey for money app", "surveys"),
+        e("McDonalds", "mcdonalds app", "mcds coupons", "mickeys app", "fast food deals", "dollar drink days", "monopoly mcds", "burger coupons"),
+        e("GitHub", "code sharing app", "code app", "git", "github app", "code hosting", "code hosting app"),
+        e("Canvas", "quercus", "uoft", "canvas uoft", "qcus", "acorn", "uoft app", "quercus app", "quercus mobile app"),
         e("Fantuan", "fantuan delivery", "asian delivery", "chinese takeout app", "scarborough food app", "markham delivery", "teal delivery app", "boba delivery"),
-        e("Too Good To Go", "tgtg", "surprise bags", "leftover food deals", "bakery rescue", "discount food app", "zero waste eats", "food rescue"),
         e("Uber", "uberx", "rideshare", "ride hailing", "cab app", "taxi app", "pickup ride", "uber ride"),
         e("Steam", "steam mobile", "steam guard", "steam chat", "deck companion", "valve app", "steam store", "pc games app"),
         e("LinkedIn", "li", "job app", "career social", "resume app", "networking app", "inmail", "corporate feed"),
       ],
       deepCut: [
+        e("RBC Mobile App", "rbc mobile", "rbc", "banking", "banking app", "finances app"),
+        e("Now Playing", "google now playing", "what song am i humming", "what song is this", "what song is playing", "song identification app", "identify song app"),
+        e("DUAL", "duel", "multiplayer dual", "dual each other", "dual app", "duel app", "1v1 dual app"),
+        e("Anker eufy", "anker", "security camera app", "security camera", "security cam", "garage camera app", "garage security camera"),
         e("Virgin Voyages", "vv app", "sailor app", "cruise app", "ship schedule", "voyage planner", "scarlet lady app", "cruise booking"),
         e("Presto", "presto app", "load presto", "fare reload", "metrolinx app", "tap card app", "ttc balance", "transit wallet"),
         e("Tim Hortons", "tims app", "tims rewards", "roll up the rim", "iced capp app", "coffee rewards", "timmies", "double double app"),
-        e("McDonalds", "mcdonalds app", "mcds coupons", "mickeys app", "fast food deals", "dollar drink days", "monopoly mcds", "burger coupons"),
         e("Mihon", "tachiyomi", "manga reader", "cbz reader", "open source manga", "light novel reader", "comic apk", "manhwa reader"),
         e("Vivino", "wine scanner", "label scanner", "wine ratings", "sommelier app", "tasting log", "bottle scanner", "vineyard app"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
-    },
-  },
-  {
-    id: "q-10-compliment",
-    promptText: "Name a compliment you've heard me give or receive.",
-    featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
-    answers: {
-      plankton: [
-        e("You look pretty", "pretty", "so pretty", "gorgeous", "stunning", "beautiful", "drop dead gorgeous", "breathtaking", "radiant looks"),
-        e("You are so cute", "cute", "so cute", "adorable", "cutie", "kawaii", "too cute", "precious", "baby cute"),
-        e("You are so smart", "smart", "intelligent", "brilliant", "genius", "brainy", "wicked smart", "clever", "sharp mind"),
-        e("You are so funny", "funny", "hilarious", "great sense of humor", "crack me up", "comedy gold", "witty", "super funny", "always makes me laugh"),
-        e("You smell good", "smells good", "smell nice", "smells amazing", "great perfume", "nice cologne", "great scent", "love your fragrance", "smells wonderful"),
-        e("Nice hair", "great haircut", "hair looks good", "love your hair", "fresh cut", "fluffy hair", "sleek locks", "good hair day"),
-        e("Nice outfit", "great fit", "love your style", "well dressed", "fire fit", "drippy", "fashion icon", "cute clothes"),
-        e("You are so kind", "kind", "so thoughtful", "kindhearted", "big heart", "compassionate", "gentle soul", "warmhearted", "so generous"),
-        e("You are so sweet", "sweet", "sweetheart", "so caring", "adorably sweet", "pure sweetness", "lovely soul", "affectionate", "tenderhearted"),
-        e("Nice smile", "pretty smile", "great grin", "bright smile", "lovely teeth", "winning smile", "sunny smile", "charming smile"),
-      ],
-      tooClever: [
-        e("You are hot", "hot", "so attractive", "handsome", "sexy", "super fine", "baddie", "good looking", "total snack"),
-        e("You are strong", "strong", "so buff", "jacked", "muscular", "ripped", "gym gains", "big biceps", "super fit"),
-        e("Good taste in music", "great playlist", "fire aux", "killer song picks", "amazing jams", "banger recs", "cool tunes", "elite spotify"),
-        e("You are reliable", "dependable", "trustworthy", "always show up", "rock solid", "steady", "count on you", "consistent"),
-        e("You are talented", "so gifted", "naturally skilled", "multi talented", "amazing skills", "insanely capable", "prodigy", "jack of all trades"),
-        e("Nice eyes", "pretty eyes", "gorgeous gaze", "sparkling eyes", "expressive eyes", "mesmerizing eyes", "soulful eyes", "cute eye color"),
-        e("Clear skin", "glowing skin", "glass skin", "flawless complexion", "radiant face", "no pores", "skincare goals", "dewy skin"),
-        e("Good cook", "amazing chef", "delicious food", "great cooking", "chef kisses", "restaurant quality", "masterchef", "tasty meals"),
-        e("Easy to talk to", "great listener", "comforting presence", "safe space", "approachable", "zero judgment", "open ear", "great conversationalist"),
-      ],
-      schooler: [
-        e("Great laugh", "contagious laugh", "cute giggle", "best cackle", "lovely chuckle", "infectious laugh", "happy sound", "joyful laugh"),
-        e("Nice voice", "soothing voice", "pleasant tone", "smooth voice", "radio voice", "calming voice", "dreamy voice", "gentle voice"),
-        e("Good driver", "smooth driving", "safe driver", "calm behind wheel", "steady steering", "skilled motorist", "trust your driving", "passenger princess safe"),
-        e("Great hugger", "best hugs", "warm cuddles", "cozy embraces", "comforting hugs", "snuggle champion", "giant bear hug", "safe arms"),
-        e("Hard worker", "great work ethic", "dedicated", "diligent", "driven", "ambitious", "relentless hustle", "productive"),
-        e("Creative", "imaginative", "artistic", "innovative", "original thinker", "inventive mind", "visionary", "full of ideas"),
-        e("Calm under pressure", "composed", "level headed", "chill in chaos", "cool cucumber", "unbothered", "grounded", "steady nerves"),
-        e("Great memory", "remembers details", "never forgets", "sharp recall", "photographic memory", "encyclopedic mind", "tiny detail keeper", "remembers everything"),
-        e("Funny texts", "best memes", "hilarious replies", "great reels sent", "elite sticker game", "top tier banter", "texting gold", "witty dms"),
-        e("Nice shoes", "fresh kicks", "cool sneakers", "clean drip shoes", "fire footwear", "crisp trainers", "slick loafers", "great boots"),
-        e("Good with money", "frugal genius", "smart spender", "budget wizard", "financially savvy", "money smart", "wise shopper", "thrifting pro"),
-        e("Great dancer", "smooth moves", "good rhythm", "dance floor king", "killer choreography", "groovy", "sick footwork", "natural mover"),
-        e("Athletic", "sporty", "super agile", "coordinated", "natural athlete", "fast reflexes", "springy", "moves like a pro"),
-        e("Polite", "well mannered", "respectful", "courteous", "gentleman", "great etiquette", "considerate manners", "classy"),
-        e("Honest", "genuine", "authentic", "keeps it real", "sincere", "transparent", "no bs", "straight shooter"),
-        e("Supportive", "encouraging", "biggest cheerleader", "always in my corner", "uplifting", "loyal fan", "backs me up", "believes in me"),
-      ],
-      rare: [
-        e("Great handwriting", "neat penmanship", "gorgeous script", "calligraphy skills", "pretty letters", "clean notes", "tidy cursive", "aesthetic writing"),
-        e("Best deal hunter", "coupon wizard", "finds every discount", "promo king", "bargain queen", "savings legend", "price match champ", "never pays retail"),
-        e("Great food picks", "best restaurant recs", "top tier foodie", "always knows where to eat", "elite palate", "culinary guide", "best boba spots", "kbbq chooser"),
-        e("Tech wizard", "good with computers", "fixes every glitch", "it genius", "digital savior", "troubleshooting god", "coding whiz", "gadget whisperer"),
-        e("Good planner", "organized itinerary", "trip mastermind", "detail oriented", "logistic genius", "spreadsheet queen", "master scheduler", "great coordinator", "great planner"),
-        e("Great posture", "tall stance", "poised carriage", "shoulders back", "elegant walk", "confident stride", "straight spine", "graceful stand"),
-        e("Nice hands", "pretty fingers", "veiny hands", "clean nails", "graceful palms", "well kept hands", "piano fingers", "sculpted hands"),
-        e("Soft lips", "smooth lips", "kissable lips", "plump lips", "hydrated lips", "velvet lips", "lip balm pays off", "pillow lips"),
-        e("Soft skin", "silky arms", "smooth legs", "baby soft touch", "velvety touch", "lotioned up", "buttery smooth", "touchable softness", "clear skin", "nice skin"),
-        e("Cool glasses", "nice frames", "suits your eyewear", "stylish specs", "great optical choice", "chic frames", "cute glasses", "sharp lenses"),
-        e("Great storyteller", "engaging narrator", "captivating tales", "keeps everyone hooked", "vivid descriptions", "animated speaker", "best gossip teller", "fun stories"),
-        e("Fast learner", "picks things up quick", "quick study", "absorbs info", "adapts fast", "sponge brain", "instant grasp", "rapid mastery"),
-        e("Great teammate", "clutch partner", "team player", "plays fair", "shares the credit", "great chemistry", "reliable duo", "best co-op"),
-        e("Good at trivia", "walking encyclopedia", "quiz champion", "random facts king", "krillion beast", "jeopardy ready", "useless facts master", "quiz whiz"),
-      ],
-      deepCut: [
-        e("Great jawline", "sharp profile", "sculpted chin", "chiseled jaw", "model profile", "clean side profile", "snatched jaw", "angular jaw"),
-        e("Cute pout", "adorable sulk", "precious frown", "sulk face", "kitty pout", "tiny grumpy face", "cute whining face", "puffy cheek pout"),
-        e("Good wine palate", "great nose for wine", "knows tasting notes", "sommelier energy", "refined palate", "sharp taste buds", "vino expert", "good drinker taste"),
-        e("Great video edits", "clean cuts", "sick transitions", "cinematic pacing", "pro editing", "banger reel edits", "smooth color grading", "davinci skills"),
-        e("Nice eyebrows", "great brows", "well shaped brows", "thick eyebrows", "brows on fleek", "clean arches", "crisp brow game", "bold brows"),
-        e("Long eyelashes", "pretty lashes", "fluttery lashes", "curled lashes", "thick lash line", "doe lashes", "mascara free lashes", "enviable lashes"),
-        e("Great comedic timing", "dry humor delivery", "snappy comeback", "deadpan perfection", "razor sharp wit", "sarcasm master", "punchline pro", "flawless roast"),
-        e("Cute sneeze", "tiny achoo", "kitten sneeze", "mouse sneeze", "polite sneeze", "squeaky sneeze", "mini sneeze", "quiet achoo"),
-        e("Well-read", "literary mind", "huge bookworm", "cultured reader", "big vocabulary", "deep lore knowledge", "thoughtful reader", "avid reader"),
-      ],
       beebillion: [
-        e("Best gift giver", "thoughtful presents", "nails every birthday", "spot on gifts", "meaningful surprises", "always buys right thing", "present legend", "elite gifting", "gift giver"),
+        e("Hevy", "heavy", "hevy app", "gym app", "gym tracking app", "exercise app", "fitness tracking app", "fitness app", "weighttraining app", "weight tracking app"),
       ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
@@ -667,7 +594,6 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Coding and debugging", "programming", "fixing bugs", "scripting hacks", "software building", "reading stack traces", "tech troubleshooting", "terminal wizardry"),
         e("Remembering song lyrics", "lyric recall", "music memory", "singing along verbatim", "verse memorization", "chorus recall", "karaoke memory", "track lyrics"),
         e("Claw machines", "arcade cranes", "winning plushies", "ufo catcher", "skill crane", "stuffed animal grab", "arcade prizes", "claw grip"),
-        e("Sleeping anywhere", "napping on command", "falling asleep instantly", "plane sleeper", "car napper", "five minute sleep", "ko anywhere", "power napping"),
       ],
       tooClever: [
         e("Trip planning", "building itineraries", "vacation logistics", "cruise planning", "hidden gem finder", "travel optimization", "booking hacks", "flight hunting"),
@@ -679,6 +605,9 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Speed typing", "fast texting", "high wpm", "touch typing", "thumb typing", "blazing keyboard", "quick typer", "no look typing", "keyboard typing", "typing"),
       ],
       schooler: [
+        e("Eating lots", "eating at ayce", "all you can eat", "eating"),
+        e("Driving", "car handling", "driving far", "driving for a long time", "extended driving"),
+        e("Sleeping anywhere", "napping on command", "falling asleep instantly", "plane sleeper", "car napper", "five minute sleep", "ko anywhere", "power napping"),
         e("Badminton", "shuttlecock smash", "flick serves", "net drops", "birdie rallies", "court footwork", "doubles badminton", "clear shots"),
         e("Pickleball", "dinking", "kitchen shots", "third shot drop", "paddle control", "paddle rallies", "pb spin", "net volleys"),
         e("Volleyball", "bumping", "setting", "spiking", "digs", "jump serve", "receiving serves", "court defense"),
@@ -689,7 +618,7 @@ export const QUESTIONS: RelationshipQuestion[] = [
       rare: [
         e("Wine tasting notes", "blind tasting", "smelling oak notes", "pairing vino", "identifying grapes", "tannin detection", "sommelier nose", "chardonnay spotting"),
         e("Calligraphy", "fountain pen script", "nib control", "cursive flourishing", "fancy lettering", "hand lettering", "brush pen art", "ink flourishing", "chinese writing", "writing in chinese", "writing chinese characters", "chinese characters"),
-        e("Karaoke", "jpop singing", "ado high notes", "belting ballads", "hitting falsetto", "mic presence", "duet harmonizing", "pitch accuracy"),
+        e("Karaoke", "jpop singing", "ado high notes", "belting ballads", "hitting falsetto", "mic presence", "duet harmonizing", "pitch accuracy", "harmonizing", "harmony", "singing"),
         e("Tetris", "block stacking", "line clears", "spatial puzzles", "t-spins", "falling blocks", "puzzle packing", "tetris 99"),
         e("Rhythm games", "osu", "ddr", "beat saber", "tapping on beat", "project sekai", "timing hits", "arcade drums"),
         e("Remembering random lore", "anime lore", "lord of the mysteries facts", "persona compendium", "fictional timelines", "worldbuilding trivia", "character bios", "wiki brain"),
@@ -698,13 +627,15 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Guessing songs in 1 second", "songspot", "songspot master", "intro recognition", "beat sniper", "heardle", "name that tune", "opening chord", "music quiz"),
       ],
       deepCut: [
+        e("Aegyo", "pouting", "acting cute", "aegyo dance", "cute aegyo", "cute dance"),
         e("Rolling Rs", "tongue trill", "spanish r", "clover tongue", "tongue flip", "fast tongue twisters", "articulation tricks", "trilling"),
         e("Raising one eyebrow", "rock eyebrow", "single brow arch", "skeptical brow", "eyebrow wave", "independent brow", "spock brow", "brow control"),
         e("Spotting typos", "proofreading radar", "eagle eyes errors", "catching misspellings", "grammar eagle", "broken kerning sense", "red pen brain", "typo hunter", "reviewing writing", "proofreading"),
-        e("Picking things with toes", "monkey feet", "grabbing socks", "floor pickup toes", "foot dexterity", "toe grip", "towel toss foot", "lazy grab"),
-        e("Handling spicy food", "spice tolerance", "ghost pepper", "buldak noodles", "sichuan mala", "extra chili oil", "hotpot heat", "no milk needed", "eating spicy", "spice", "eating spicy food"),
+        e("Handling spicy food", "spice tolerance", "ghost pepper", "buldak noodles", "sichuan mala", "extra chili oil", "hotpot heat", "no milk needed", "eating spicy", "spice", "eating spicy food", "malatang"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Picking things with toes", "monkey feet", "grabbing socks", "floor pickup toes", "foot dexterity", "toe grip", "towel toss foot", "lazy grab", "picking things up with feet", "picking up things with feet", "picking up things off the floor with feet"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -725,7 +656,7 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Gwiyomi", "kiyomi", "one plus one equals cutie", "counting cute fingers", "gwiyomi song", "classic kpop aegyo", "six plus six", "il deohagi il"),
         e("Puffed cheeks", "chipmunk cheeks", "blowfish face", "holding air", "squirrel cheeks", "poofy face", "balloon cheeks", "inflated cheeks", "cheek pouting"),
         e("Peace sign", "v sign", "gyaru peace", "upside down peace", "double peace", "cheek peace", "cute v pose", "anime peace"),
-        e("Cat paws", "neko paws", "nyan pose", "kitty hands", "curled fists meow", "paw wave", "cat ear hands", "meow aegyo", "curled cat paw"),
+        e("Cat paws", "neko paws", "nyan pose", "kitty hands", "curled fists meow", "paw wave", "cat ear hands", "meow aegyo", "curled cat paw", "nya", "nyan", "fists curled"),
         e("Winking", "playful wink", "single eye blink", "cheeky wink", "idol wink", "slow wink", "double wink", "flirty blink"),
         e("Hip sway", "side to side sway", "tiktok sway", "pendulum hips", "cute swaying", "relaxed hip bounce", "left right sway", "body sway"),
       ],
@@ -747,10 +678,13 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("APT dance", "rose bruno mars", "apateu", "stacked hands wave", "apartment head bob", "drinking game bop", "rock head tilt", "cross arm bounce"),
       ],
       deepCut: [
+        e("Cat TikTok dance", "this is us dance", "us as cats dance", "cat dance"),
         e("Renegade", "tiktok renegade", "jalaiah dance", "fast hand combo", "arm crossing tiktok", "classic tiktok choreo", "clap wave figure", "viral hand dance"),
         e("Puppy eyes", "pleading eyes", "anime sparkle eyes", "begging gaze", "big wet eyes", "wide cute stare", "sad dog eyes", "melting stare"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Overdrive", "overdrive dance", "overdrive aegyo", "overdrive aegyo dance", "overdrive shoulder dance", "hyeri dance", "hyeri overdrive dance", "mmmmm dance")
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -759,6 +693,7 @@ export const QUESTIONS: RelationshipQuestion[] = [
     featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
     answers: {
       plankton: [
+        e("Tea", "luxury hotel lobby", "westin scent", "clean tea", "airy tea", "spa candle", "delicate leaf", "hotel diffuser", "white tea"),
         e("Vanilla", "vanilla bean", "french vanilla", "warm vanilla", "sweet vanilla", "madagascar vanilla", "vanilla extract", "creamy vanilla"),
         e("Fresh coffee", "coffee", "iced coffee", "espresso", "cold brew", "roasting beans", "cafe aroma", "morning coffee", "latte scent"),
         e("Fresh laundry", "clean linen", "dryer sheets", "fabric softener", "cotton breeze", "line dried sheets", "fresh towels", "gain detergent"),
@@ -771,12 +706,13 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Peppermint", "mint", "spearmint", "crisp mint", "mint leaf", "cooling menthol", "candy cane", "wintergreen"),
       ],
       tooClever: [
+        e("The smell of Beeb", "beeb", "beeb smell", "eeb smell", "eeb", "beeb aroma", "beeb scent"),
         e("Freshly baked bread", "sourdough", "croissants", "artisan bakery", "warm baguette", "toast aroma", "yeast dough", "brioche"),
         e("Campfire", "bonfire", "woodsmoke", "crackling logs", "toasted marshmallows", "cabin fireplace", "muskoka fire", "smoky embers"),
         e("Pine trees", "evergreen forest", "christmas tree", "balsam fir", "spruce needles", "algonquin woods", "tobermory pines", "conifer sap"),
         e("Matcha", "green tea powder", "ceremonial matcha", "uji tea", "whisked green tea", "earthy tea", "matcha latte", "sencha"),
         e("New car smell", "brand new interior", "fresh leather seats", "dealership smell", "clean cabin", "showroom car", "unworn vinyl", "ev cabin"),
-        e("Fresh shower", "clean soap", "shampoo", "body wash", "steamy bathroom", "bar soap", "dove soap", "just bathed"),
+        e("Fresh shower", "clean soap", "shampoo", "body wash", "steamy bathroom", "bar soap", "dove soap", "just bathed", "shower"),
         e("Citrus", "fresh orange", "lemon zest", "grapefruit peel", "lime wedge", "tangerine", "mandarin", "sunny citrus"),
         e("Rose", "fresh roses", "rosewater", "pink petals", "bouquet", "rose garden", "floral stems", "bulgarian rose"),
       ],
@@ -799,23 +735,20 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Chocolate", "hot cocoa", "dark chocolate", "brownies", "melted chocolate", "fudge", "cocoa powder", "warm mocha"),
       ],
       rare: [
+        e("Garage", "car garage", "rubber", "garage smell"),
         e("Yuzu", "japanese citrus", "yuzu peel", "asian lemon", "bath citrus", "yuzu zest", "tart citrus", "kosho fruit"),
         e("Cherry blossom", "sakura", "spring japan", "pink blossom", "hanami", "delicate floral", "tokyo spring", "sakura petals"),
         e("Hinoki", "japanese cypress", "onsen wood", "bathhouse timber", "kyoto temple wood", "spa cypress", "soft cedar bath", "wood soaking tub"),
-        e("White tea", "luxury hotel lobby", "westin scent", "clean tea", "airy tea", "spa candle", "delicate leaf", "hotel diffuser"),
-        e("Bergamot", "earl grey", "london fog", "aromatic peel", "tea citrus", "spicy citrus", "froot loop tea", "italian bergamot"),
         e("Honey", "raw honey", "beeswax", "wildflower nectar", "warm honeycomb", "sweet golden drizzle", "manuka", "clover honey"),
         e("Chamomile", "sleepytime tea", "apple-like herb", "calming flower", "bedtime tea", "dried daisy", "herbal infusion", "soothing tea"),
         e("Honeysuckle", "summer vine", "sweet nectar flower", "backyard bloom", "golden petal", "trailing vine", "southern bloom", "wild blossom"),
         e("Peony", "blush peony", "spring bouquet", "lush floral", "peony petals", "wedding flower", "silky bloom", "garden peony"),
-        e("Gardenia", "creamy white flower", "southern jasmine", "tropical petal", "lush corsage", "velvet floral", "rich blossom", "dewy white bloom"),
         e("Lilac", "purple spring bush", "may bloom", "sweet bush flower", "fresh lilac", "cool floral", "nostalgic spring", "violet blossom"),
         e("Fig", "green fig", "diptyque philosykos", "fig leaf", "milky sap", "mediterranean tree", "ripe fig", "earthy fruit"),
         e("Amber", "warm resin", "golden amber", "cozy perfume base", "sweet woody", "balsamic warmth", "ambergris note", "evening scent"),
         e("White musk", "skin scent", "clean musk", "soft cashmere", "second skin", "powdery clean", "warm body smell", "airy musk"),
       ],
       deepCut: [
-        e("Aveeno lotion", "aveeno", "oat lotion", "oatmeal cream", "colloidal oat", "mild baby lotion", "unscented clean", "comforting oat", "soothing oat"),
         e("Fountain pen ink", "liquid ink", "writing ink", "calligraphy bottle", "metallic blue ink", "stationery ink", "nib ink", "iron gall"),
         e("Red wine", "oak barrel", "tannins", "dark berries wine", "vineyard cellar", "cork popped", "aged cabernet", "pinot aroma"),
         e("Gasoline", "petrol station", "fuel pump", "gas fumes", "premium unleaded", "filling tank", "octane smell", "pump station"),
@@ -825,7 +758,9 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Pandan", "screwpine leaf", "green waffle", "kaya jam", "asian vanilla", "coconut cake leaf", "sweet herbal leaf", "pandan boba"),
         e("Creme brulee", "torched sugar", "burnt caramel", "custard crust", "caramelized top", "dessert torch", "spun sugar", "bruleed cream"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Lychee", "longan", "lychee smell", "lychee scent"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -834,37 +769,51 @@ export const QUESTIONS: RelationshipQuestion[] = [
     featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
     answers: {
       plankton: [
+        e("Braised meat", "braised chicken", "braised sauce", "braised vegetables", "braised potatoes"),
         e("Fried Rice", "egg fried rice", "chicken fried rice", "shrimp fried rice", "pork fried rice", "chinese fried rice", "wok fried rice", "leftover fried rice", "homemade fried rice"),
         e("Steak Dinner", "steak", "ribeye steak", "pan seared steak", "butter basted steak", "striploin steak", "filet mignon", "sirloin steak", "steak night"),
         e("Grilled Cheese", "grilled cheese sandwich", "cheese toastie", "melted cheese sandwich", "toasted cheese", "pan fried cheese sandwich", "butter grilled cheese", "cheddar melt"),
-        e("Dumplings", "gyoza", "potstickers", "jiaozi", "pork dumplings", "homemade dumplings", "folded dumplings", "pan fried dumplings", "boiled dumplings", "mandus"),
+        e("Dumplings", "gyoza", "potstickers", "jiaozi", "pork dumplings", "homemade dumplings", "folded dumplings", "pan fried dumplings", "boiled dumplings", "mandus", "dumplings with soup"),
       ],
       tooClever: [
         e("Homemade Ramen", "ramen", "upgraded instant ramen", "diy ramen", "tonkotsu ramen", "shoyu ramen", "miso ramen", "ramen bowls", "noodle soup bowl"),
         e("Garlic Bread", "cheesy garlic bread", "garlic baguette", "garlic toast", "homemade garlic bread", "garlic butter bread", "roasted garlic bread", "italian garlic loaf"),
         e("Stir-Fry", "veggie stir fry", "chicken stir fry", "beef stir fry", "noodle stir fry", "wok stir fry", "soy sauce stir fry", "weeknight stir fry", "pan stir fry"),
-        e("Cheesecake", "baked cheesecake", "new york cheesecake", "no bake cheesecake", "homemade cheesecake", "cream cheese cake", "strawberry cheesecake", "mini cheesecake"),
-        e("Mashed Potatoes", "garlic mashed potatoes", "whipped potatoes", "creamy mash", "butter mash", "potato puree", "loaded mashed potatoes", "homemade mash"),
       ],
       schooler: [
+        e("Chicken noodle soup", "chicken udon soup", "chicken udon", "chicken with udon"),
+        e("Cheesecake", "baked cheesecake", "new york cheesecake", "no bake cheesecake", "homemade cheesecake", "cream cheese cake", "strawberry cheesecake", "mini cheesecake"),
+        e("Mashed Potatoes", "garlic mashed potatoes", "whipped potatoes", "creamy mash", "butter mash", "potato puree", "loaded mashed potatoes", "homemade mash"),
+        e("Chicken wings", "marinated chicken wings", "braised chicken wings", "fried chicken wings"),
+        e("Miso salmon", "salmon", "miso cod", "salmon with miso", "pan fried salmon", "pan seared salmon"),
         e("Pasta Carbonara", "carbonara", "spaghetti carbonara", "guanciale pasta", "bacon carbonara", "egg yolk pasta", "roman carbonara", "pancetta pasta"),
         e("Chicken Alfredo", "alfredo pasta", "fettuccine alfredo", "creamy alfredo", "parmesan cream pasta", "white sauce pasta", "garlic alfredo", "chicken fettuccine"),
         e("Lasagna", "baked lasagna", "meat lasagna", "beef lasagna", "lasagne", "layered pasta bake", "ricotta lasagna", "cheesy lasagna"),
-        e("Japanese Curry", "katsu curry", "curry rice", "kare raisu", "golden curry", "vermont curry", "chicken curry rice", "beef curry rice", "curry"),
+        e("Japanese Curry", "katsu curry", "curry rice", "kare raisu", "golden curry", "vermont curry", "chicken curry rice", "beef curry rice", "curry", "curry with rice"),
         e("Homemade Burgers", "burger night", "smash burgers", "cheeseburgers", "diy burgers", "beef burgers", "patty melts", "backyard burgers"),
-        e("Roast Chicken", "whole roasted chicken", "herb roast chicken", "oven roasted chicken", "sunday chicken", "garlic lemon chicken", "crispy skin chicken", "baked chicken"),
+        e("Roast Chicken", "whole roasted chicken", "herb roast chicken", "oven roasted chicken", "sunday chicken", "garlic lemon chicken", "crispy skin chicken", "baked chicken", "whole chicken", "roasted chicken thighs"),
       ],
       rare: [
+        e("Taro", "cooked taro", "stir fried taro"),
+        e("Skewers", "steak skewers", "chicken skewers", "baked skewers", "baked meat skewers", "meat skewers"),
+        e("Japchae", "pad thai", "japchae noodles", "korean stir fried noodles", "sweet potato noodles"),
+        e("Jajangmyeon", "jajang", "black bean noodles", "black bean sauce", "jajang noodles", "korean black bean noodles", "jajangbap"),
         e("Tteokbokki", "spicy rice cakes", "korean rice cakes", "rabokki", "rose tteokbokki", "cheese tteokbokki", "topokki", "dukbokki"),
         e("Bao Buns", "steamed buns", "char siu bao", "gua bao", "fluffy steamed bao", "pork belly buns", "chinese steamed buns", "homemade bao"),
         e("Tiramisu", "homemade tiramisu", "ladyfinger dessert", "espresso tiramisu", "mascarpone cake", "coffee layer cake", "no bake tiramisu", "italian coffee dessert"),
       ],
       deepCut: [
-        e("Spam Musubi", "musubi", "hawaiian spam sushi", "grilled spam rice", "nori spam block", "teriyaki spam rice", "spam onigiri", "spam snack wrap"),
+        e("Bossam", "jokbal", "bossam with sauce", "bossam sauce", "pork belly with sauce", "korean pork belly", "simmered pork belly"),
+        e("Hainanese chicken rice", "hainanese chicken", "hainan chicken", "hainan chicken rice", "hainanese chicken with rice"),
+        e("Fish sauce fried chicken wings", "chicken wings with fish sauce", "fried wings with fish sauce", "fried fish sauce wings"),
+        e("Scallion fried noodles", "green onion noodles", "scallion noodles", "fried green onion noodles", "fried scallion noodles"),
+        e("Marinated eggs", "drug eggs", "tea braised eggs", "braised eggs", "overnight marinated eggs", "soy sauce eggs", "soy sauce marinated eggs", "crack eggs"),
         e("Scallion Pancakes", "green onion pancakes", "cong you bing", "flaky chinese pancake", "spring onion flatbread", "layers scallion bread", "pan fried scallion", "crispy onion pancake"),
         e("Shakshuka", "poached eggs in tomato", "spicy tomato eggs", "skillet eggs tomato", "north african eggs", "baked tomato eggs", "pepper tomato skillet", "breakfast shakshuka"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Spam Musubi", "musubi", "hawaiian spam sushi", "grilled spam rice", "nori spam block", "teriyaki spam rice", "spam onigiri", "spam snack wrap"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -882,32 +831,38 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Kinton Ramen", "kinton", "kinton markham", "kinton downtown", "kinton scarborough", "kinton north york", "kinton toronto", "kinton bowl"),
       ],
       tooClever: [
+        e("Heytea", "hey tea", "heytea scarbourgh", "heytea lab"),
         e("Jollibee", "jollibee scarborough", "jollibee markham", "jollibee kennedy", "chickenjoy", "jollybee", "jollibees", "jollibee toronto"),
         e("Popeyes", "popeyes louisiana kitchen", "popeyes chicken", "popeyes fried chicken", "popeyes sandwich", "popeyes scarborough", "popeyes markham"),
-        e("Wendy's", "wendys burgers", "baconator spot", "frosty place", "wendys drive thru", "wendys canada", "square patty burgers"),
+        e("Wendy’s", "wendys burgers", "baconator spot", "frosty place", "wendys drive thru", "wendys canada", "square patty burgers"),
       ],
       schooler: [
+        e("Flaming Kitchen", "flaming kitchen scarborough", "kitchen flaming"),
         e("Korean Grill House", "kgh", "korean grill", "kgh scarborough", "kgh markham", "kgh downtown", "kgh north york", "kgh ayce"),
         e("Hokkaido Ramen Santouka", "santouka", "santouka ramen", "hokkaido santouka", "santouka dundas", "santouka yonge", "santouka markham", "santouka toronto"),
         e("Ramen Isshin", "isshin", "isshin ramen", "ramen isshin college", "ramen isshin queen", "isshin markham", "isshin toronto", "isshin spicy miso"),
         e("Ajisen Ramen", "ajisen", "ajisen markham", "ajisen scarborough", "ajisen pmall", "ajisen downtown", "ajisen pacific mall", "ajisen toronto"),
-        e("Perfect Chinese Restaurant", "perfect chinese", "perfect restaurant", "perfect brimley", "perfect scarborough", "perfect dim sum", "perfect late night", "perfect cantonese"),
       ],
       rare: [
+        e("Bloom Cafe", "bloom", "bloom cafe drinks"),
+        e("Rice & Flame", "rice and flame", "rice clay pot", "clay pot rice", "claypot", "clay pot"),
+        e("Shelby’s", "shelbys shawarma, shawarma, scarborough shawarma"),
         e("Big Way Hot Pot", "big way", "big way malatang", "bigway markham", "big way scarborough", "big way bowl", "build your own hotpot", "malatang weigh bowl"),
         e("Daimaru Shabu Shabu", "daimaru", "daimaru sukiyaki", "daimaru hot pot", "daimaru markham", "daimaru scarborough", "daimaru fmp", "daimaru shabu"),
         e("August 8", "aug 8", "august eight", "august 8 markham", "august 8 sushi", "august 8 dim sum", "august 8 downtown", "august 8 ayce"),
         e("Magic Noodle", "magic noodle markham", "magic noodle scarborough", "magic noodle finch", "magic noodle 24 hour", "hand pulled magic noodle", "magic noodles", "mian bao magic"),
         e("Yunshang Rice Noodle", "yunshang", "yunshang crossing bridge", "yunshang scarborough", "yunshang markham", "yunshang downtown", "crossing bridge noodles", "yunshang claypot"),
-        e("Hey Noodles", "hey noodles markham", "hey noodles scarborough", "hey noodles chongqing", "hey noodles fmp", "hey noodles pmall", "xiao mian hey"),
       ],
       deepCut: [
+        e("Hanyang Jokbal", "bossam", "jokbal", "han yang jokbal", "korean jokbal", "korean bossam"),
         e("First Markham Place Food Court", "fmp food court", "first markham place", "fmp", "first markham", "fmp plaza", "fmp stalls", "fmp cash only"),
         e("Pacific Mall Food Court", "pmall food court", "pacific mall", "pmall", "pac mall", "pmall upstairs", "tai gu plaza", "pmall snacks"),
         e("Brown Donkatsu", "brown donkatsu markham", "brown donkatsu north york", "brown donkatsu finch", "brown katsu", "donkatsu brown", "brown pork cutlet", "korean donkatsu markham"),
         e("Ramen Raijin", "raijin", "raijin ramen", "ramen raijin gerard", "raijin gerrard", "raijin toronto", "raijin downtown", "raijin tonkotsu"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Katsuya", "katsu scarborough", "katsu ya"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -932,6 +887,7 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Earl Grey Tea", "earl grey", "bergamot tea", "hot earl grey", "iced earl grey", "twinings earl grey", "earl grey bag", "black bergamot tea"),
       ],
       schooler: [
+        e("Mango Pomelo Sago", "mango pomelo", "mango sago"),
         e("Taro Milk Tea", "taro boba", "taro bubble tea", "purple milk tea", "real taro milk", "taro slush", "taro latte", "taro pearl tea"),
         e("Jasmine Milk Tea", "jasmine green milk tea", "green milk tea", "jasmine boba", "floral milk tea", "jasmine bbt", "jasmine cream tea", "chatime jasmine"),
         e("Roasted Oolong Milk Tea", "oolong milk tea", "da hong pao milk tea", "tie guan yin milk tea", "roasted oolong boba", "oolong bbt", "high mountain milk tea", "toasty oolong"),
@@ -953,6 +909,7 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Riesling", "dry riesling", "off dry riesling", "german riesling", "niagara riesling", "crisp white wine", "sweet riesling", "riesling glass"),
       ],
       deepCut: [
+        e("Mango Yakult", "mango yakult drink", "mango yogurt drink", "mango yogurt"),
         e("Chai Latte", "iced chai latte", "spiced chai", "masala chai latte", "chai tea latte", "hot chai", "dirty chai", "starbucks chai"),
         e("Genmaicha", "brown rice green tea", "popcorn tea", "toasted rice tea", "japanese genmaicha", "roasted rice green", "genmai tea", "nutty green tea"),
         e("Chrysanthemum Tea", "yeo chrysanthemum", "vita chrysanthemum", "ju hua cha", "floral yellow tea", "dim sum chrysanthemum", "sweet flower tea", "cooled chrysanthemum"),
@@ -960,7 +917,9 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Prosecco", "glass of prosecco", "brut prosecco", "italian bubbly", "sparkling prosecco", "champagne alternative", "frizzante", "brunch bubbles"),
         e("Soju", "chamisul", "jinro", "flavored soju", "peach soju", "green grape soju", "yogurt soju", "korean rice spirit"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Mango Coconut Sticky Rice", "mango sticky rice", "heytea sticky rice", "heytea mango drink", "heytea mango", "mango with sticky rice"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -979,29 +938,28 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Oreos", "oreo cookies", "double stuf oreos", "golden oreos", "chocolate sandwich cookies", "oreo thins", "dunked oreos", "oreo pack"),
       ],
       tooClever: [
-        e("Doritos", "nacho cheese doritos", "cool ranch doritos", "sweet chili heat", "zesty cheese doritos", "triangle chips", "dorito bag", "spicy nacho doritos"),
         e("Cheetos", "flaming hot cheetos", "hot cheetos", "cheeto puffs", "crunchy cheetos", "jalapeno cheetos", "cheese puffs", "cheesy puffs"),
         e("Pringles", "sour cream pringles", "pringles can", "original pringles", "stacked chips", "tube chips", "pizza pringles", "cheddar pringles"),
-        e("Ketchup Chips", "lays ketchup", "canadian ketchup chips", "red dust chips", "old dutch ketchup", "tomato chips", "tangy ketchup chips", "red chips"),
         e("All Dressed Chips", "ruffles all dressed", "all dressed", "canadian classic chips", "dressed all over", "everything chips", "all season chips", "ridged all dressed"),
         e("Pocky", "chocolate pocky", "strawberry pocky", "matcha pocky", "cookies and cream pocky", "almond crush pocky", "glico pocky", "biscuit sticks"),
         e("Tortilla Chips and Guac", "chips and guac", "guacamole dip", "avocado dip", "tostitos guac", "salty corn chips", "guac snack", "lime tortilla guac"),
-        e("Cheese and Crackers", "charcuterie snack", "cheddar crackers", "brie and crackers", "babybel", "cheese cubes", "lunchables style", "cheese board"),
+        e("Takis", "takis fuego", "rolled tortilla chips", "spicy purple bag", "chili lime takis", "blue heat takis", "hot rolled chips", "taki chips"),
       ],
       schooler: [
-        e("Honey Butter Chips", "haitai honey butter", "korean honey butter", "sweet butter chips", "honey potato chips", "hbc", "honey butter crisps", "sweet salty potato"),
-        e("Turtle Chips", "orion turtle chips", "corn soup turtle chips", "choco churro turtle", "four layer chips", "kobuk chip", "korean turtle snacks", "crispy layer chips"),
+        e("Confectionary", "union candy", "gummies", "candy", "soft candy", "hard candy", "licorice"),
+        e("Doritos", "nacho cheese doritos", "cool ranch doritos", "sweet chili heat", "zesty cheese doritos", "triangle chips", "dorito bag", "spicy nacho doritos"),
+        e("Cheese and Crackers", "charcuterie snack", "cheddar crackers", "brie and crackers", "babybel", "cheese cubes", "lunchables style", "cheese board"),
         e("Roasted Seaweed Snacks", "gim", "nori snacks", "kirkland seaweed", "korean seaweed sheets", "crispy seaweed", "teriyaki seaweed", "wasabi seaweed"),
         e("Hi-Chew", "japanese fruit chew", "hi chew candy", "chewy fruit candy", "morinaga hi chew", "mango hi chew", "grape hi chew", "strawberry hi chew"),
         e("Pepero", "lotte pepero", "almond pepero", "korean pocky", "white cookie pepero", "pepero sticks", "choco pepero", "crunchy pepero"),
-        e("Takis", "takis fuego", "rolled tortilla chips", "spicy purple bag", "chili lime takis", "blue heat takis", "hot rolled chips", "taki chips"),
-        e("Miss Vickie's", "jalapeno kettle chips", "salt and vinegar vickies", "spicy dill vickies", "sea salt malt", "kettle cooked vickies", "vickies bag", "costco kettle chips"),
+        e("Miss Vickie's", "jalapeno kettle chips", "salt and vinegar vickies", "spicy dill vickies", "sea salt malt", "kettle cooked vickies", "vickies bag", "costco kettle chips", "kettle cooked chips"),
         e("Cheez-Its", "toasted cheese squares", "white cheddar cheezits", "baked cheese crackers", "square cheese crackers", "extra toasty cheezit", "orange square crackers"),
-        e("Pita Chips and Hummus", "hummus and pita", "stacys pita chips", "garlic hummus", "roasted red pepper hummus", "veggies and hummus", "chickpea dip", "crunchy pita"),
         e("Dried Mango", "kirkland dried mango", "philippine mango", "7d dried mango", "chili mango", "chewy mango slices", "sweet dried mango", "mango strips"),
         e("Ritz Crackers", "ritz", "butter crackers", "ritz bits", "cheese ritz", "round buttery crackers", "salted crackers", "crackers stack"),
       ],
       rare: [
+        e("Pita Chips and Hummus", "hummus and pita", "stacys pita chips", "garlic hummus", "roasted red pepper hummus", "veggies and hummus", "chickpea dip", "crunchy pita"),
+        e("Honey Butter Chips", "haitai honey butter", "korean honey butter", "sweet butter chips", "honey potato chips", "hbc", "honey butter crisps", "sweet salty potato"),
         e("White Rabbit Candy", "white rabbit", "milk candy", "edible paper candy", "chinese milk taffy", "da bai tu", "chewy rice paper candy", "creamy white candy"),
         e("Hong Kong Egg Rolls", "egg roll biscuits", "phoenix egg rolls", "flaky egg roll tin", "butter egg rolls", "wafer egg tubes", "lunar new year tin", "crispy crepe rolls"),
         e("Taiwanese Pineapple Cake", "pineapple cake", "feng li su", "pineapple shortcake", "sunnyhills cake", "chiate pineapple", "taiwan pastry box", "pineapple jam cookie"),
@@ -1009,40 +967,14 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Lychee Jelly", "fruit jelly cups", "nata de coco jelly", "cocon jelly", "konjac jelly", "mini jelly cups", "grape jelly pouch", "chilled jelly snack"),
       ],
       deepCut: [
-        e("Honey Butter Almonds", "hbaf almonds", "toms farm almonds", "wasabi almonds", "corn almonds", "korean flavored almonds", "tiramisu almonds", "garlic bread almonds"),
-        e("Crispy Salmon Skin", "irvins salted egg", "salted egg fish skin", "fish skin chips", "singapore fish skin", "crunchy fish crisps", "golden duck skin", "salted egg crisps"),
+        e("Truffle chips", "truffle turtle chips", "truffle", "turtle truffle chips", "truffle snack"),
+        e("Turtle Chips", "orion turtle chips", "corn soup turtle chips", "choco churro turtle", "four layer chips", "kobuk chip", "korean turtle snacks", "crispy layer chips"),
+        e("Honey Butter Almonds", "hbaf almonds", "toms farm almonds", "wasabi almonds", "corn almonds", "korean flavored almonds", "tiramisu almonds", "garlic bread almonds, hbaf"),
+        e("Crispy Fish Skin", "irvins salted egg", "salted egg fish skin", "fish skin chips", "singapore fish skin", "crunchy fish crisps", "golden duck skin", "salted egg crisps", "salmon skin"),
+      ],
+      beebillion: [
         e("Jagabee Potato Sticks", "jagabee", "calbee potato sticks", "box fries snack", "salted potato straws", "soy butter sticks", "crispy stick fries", "japanese fry snack"),
-      ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
-    },
-  },
-  {
-    id: "q-18-expensive-meal",
-    promptText: "Name an expensive meal we’ve had together.",
-    featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
-    answers: {
-      plankton: [
-        e("Michelin Star Tasting Menu", "michelin star", "michelin dinner", "tasting menu", "multi course tasting", "chef tasting menu", "prix fixe luxury", "starred restaurant", "winterlicious", "summerlicious"),
-        e("Seafood Tower", "raw bar tower", "tiered seafood", "oyster crab tower", "chilled seafood platter", "grand seafood tower", "shellfish tower", "luxury raw bar"),
-        e("Fine Dining Experience", "fancy restaurant", "upscale dining", "luxury meal", "white tablecloth dinner", "degustation", "splurge restaurant", "bougie dinner"),
-      ],
-      tooClever: [
-        e("Birthday Dinner", "birthday splurge", "birthday feast", "celebratory birthday meal", "birthday restaurant", "bday fancy dinner", "birthday tasting", "big birthday bill"),
-      ],
-      schooler: [
-        e("Miku Toronto", "miku", "miku aburi", "miku harbourfront", "miku bay street", "aburi oshi splurge", "miku sushi", "miku restaurant"),
-        e("Peking Duck Feast", "peking duck", "beijing duck", "whole roast duck", "two course duck", "crispy duck pancakes", "duck banquet", "chinese banquet duck"),
-        e("Teppanyaki", "hibachi dinner", "benihana", "iron griddle show", "chef table grill", "japanese steakhouse show", "tepanyaki course", "fire onion volcano"),
-        e("Afternoon Tea", "high tea", "hotel tea tower", "fairmont tea", "royal york tea", "scones and sandwiches", "three tier tea", "ritz afternoon tea"),
-      ],
-      rare: [
-        e("Peller Estates Winery", "peller estates", "peller winery restaurant", "niagara on the lake dinner", "10below icewine lounge", "peller tasting", "peller dinner", "peller barrel cellar"),
-        e("Brazilian Steakhouse", "churrascaria", "rodizio", "copacabana", "fogo de chao", "touro", "sword meat buffet", "all you can eat steak", "brazilian ayce", "brazilian all you can eat"),
-        e("Premium KBBQ Course", "hanwoo", "galbi feast", "wagyu kbbq", "takja bbq", "upscale korean bbq", "butcher table kbbq", "charcoal wagyu bbq"),
-      ],
-      deepCut: [
-      ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1062,26 +994,26 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Celery", "celery sticks", "raw celery", "diced celery", "celery stalks", "ants on a log", "stringy celery", "soup celery"),
       ],
       tooClever: [
+        e("Peanuts", "nuts", "mixed nuts", "tree nuts"),
         e("Cauliflower", "steamed cauliflower", "cauliflower rice", "roasted cauliflower", "white broccoli", "cauli florets", "baked cauliflower", "raw cauliflower"),
         e("Brussels Sprouts", "brussel sprouts", "mini cabbages", "roasted sprouts", "boiled sprouts", "bitter sprouts", "sprout halves", "shaved brussels"),
         e("Asparagus", "grilled asparagus", "asparagus spears", "steamed asparagus", "roasted asparagus", "green spears", "woody asparagus", "garlic asparagus"),
-        e("Peas", "green peas", "frozen peas", "sweet peas", "fried rice peas", "canned peas", "mushy peas", "snow peas"),
         e("Anchovies", "pizza anchovies", "salted anchovies", "canned anchovies", "anchovy fillets", "tiny salty fish", "caesar anchovies", "oily anchovies"),
         e("Blue Cheese", "bleu cheese", "gorgonzola", "roquefort", "stilton", "moldy cheese", "stinky cheese", "crumbled blue"),
-        e("Pineapple on Pizza", "hawaiian pizza", "warm pineapple", "pizza pineapple", "baked pineapple", "ham and pineapple", "sweet pizza topping", "pineapple chunks"),
       ],
       schooler: [
+        e("Pineapple on Pizza", "hawaiian pizza", "warm pineapple", "pizza pineapple", "baked pineapple", "ham and pineapple", "sweet pizza topping", "pineapple chunks"),
+        e("Peas", "green peas", "frozen peas", "sweet peas", "fried rice peas", "canned peas", "mushy peas", "snow peas"),
+        e("Tofu", "tofu balls", "tofu skin", "sweet tofu", "tofu dessert", "tofu soup", "tofu cubes"),
         e("Beets", "beetroot", "pickled beets", "roasted beets", "red beets", "beet salad", "earthy beets", "sliced beets"),
         e("Artichokes", "artichoke hearts", "marinated artichokes", "pizza artichokes", "canned artichokes", "spinach artichoke", "grilled artichoke", "choke hearts"),
         e("Bitter Melon", "bitter gourd", "ku gua", "ampalaya", "karela", "cantonese bitter melon", "green bumpy gourd", "stir fry bitter melon"),
         e("Durian", "king of fruits", "smelly fruit", "musang king", "stinky durian", "durian flesh", "fresh durian", "durian pastry"),
         e("Liver", "beef liver", "chicken liver", "liver and onions", "pork liver", "liver pate", "organ meat", "irony liver"),
-        e("Tripe", "beef tripe", "honeycomb tripe", "dim sum tripe", "pho tripe", "stomach lining", "chewy tripe", "ngau pak yip"),
         e("Chicken Feet", "phoenix claws", "dim sum feet", "braised chicken feet", "fung jau", "spicy chicken feet", "gelatinous feet", "poultry feet"),
       ],
       rare: [
         e("Stinky Tofu", "chou doufu", "fermented tofu", "fried stinky tofu", "night market tofu", "smelly tofu", "taiwanese stinky", "pungent tofu"),
-        e("Century Egg", "thousand year egg", "preserved egg", "pidan", "black egg", "congee egg", "hundred year egg", "green yolk egg"),
         e("Beef Tendon", "tendon", "pho tendon", "braised tendon", "ngau gan", "rubbery tendon", "jelly tendon", "chewy tendon"),
         e("Pork Blood", "duck blood", "blood cake", "blood tofu", "coagulated blood", "blood pudding", "hotpot blood", "black pudding"),
         e("Intestines", "pork intestines", "chitterlings", "chitlins", "gopchang", "daechang", "beef intestines", "grilled intestines"),
@@ -1095,9 +1027,11 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Lotus Root", "lian ou", "sliced lotus", "holey root", "crispy lotus", "soup lotus root", "pickled lotus", "braised lotus"),
         e("Star Anise", "whole star anise", "licorice spice", "ba jiao", "pho spice", "brown star pod", "anise pod", "braise star spice"),
         e("Kale", "curly kale", "lacinato kale", "dinosaur kale", "tough kale", "raw kale salad", "kale chips", "bitter greens"),
-        e("Raw Ginger Slices", "ginger pieces", "ginger chunk", "whole ginger slice", "soup ginger", "julienned ginger", "stir fry ginger", "spicy root piece"),
+        e("Raw Ginger Slices", "ginger pieces", "ginger chunk", "whole ginger slice", "soup ginger", "julienned ginger", "stir fry ginger", "spicy root piece", "ginger"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Tripe", "beef tripe", "honeycomb tripe", "dim sum tripe", "pho tripe", "stomach lining", "chewy tripe", "ngau pak yip", "beef stomach", "stomach"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1132,30 +1066,34 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Mango Sago", "mango pomelo sago", "yeung ji gam lo", "hong kong mango soup", "mango tapioca", "honeymoon mango sago", "coconut mango bowl", "chilled mango dessert"),
         e("Mochi", "mochi ice cream", "sweet mochi", "red bean mochi", "mango mochi", "matcha mochi", "peanut mochi", "chewy rice treat", "mochi donut"),
         e("Cream Puffs", "beard papas", "choux puff", "vanilla cream puff", "matcha cream puff", "custard filled puff", "crispy puff pastry", "choux bun"),
-        e("Basque Burnt Cheesecake", "basque cheesecake", "burnt cheesecake", "san sebastian slice", "caramelized top cake", "crustless cake", "spanish burnt cake", "soft center basque"),
         e("Strawberry Shortcake", "japanese shortcake", "whipped cream cake", "sponge strawberry cake", "fresh berry cake", "asian bakery cake", "birthday shortcake", "light cream slice"),
         e("Crêpes", "nutella crepe", "strawberry banana crepe", "harajuku crepe", "sweet crepe cone", "french thin pancake", "whipped cream crepe", "rolled sweet pancake"),
-        e("Hong Kong Egg Waffle", "bubble waffle", "gai daan jai", "eggette", "puff waffle", "puffle", "crispy ball waffle", "street egg waffle"),
-        e("Tanghulu", "candied fruit skewer", "sugar coated strawberry", "hawthorn skewer", "glass candy fruit", "crunchy glaze berry", "chinese sugar skewer", "shiny fruit stick"),
         e("Melona Bar", "melona", "honeydew ice bar", "korean melon popsicle", "mango melona", "strawberry melona", "banana melona", "green milk popsicle"),
       ],
       rare: [
+        e("Basque Burnt Cheesecake", "basque cheesecake", "burnt cheesecake", "san sebastian slice", "caramelized top cake", "crustless cake", "spanish burnt cake", "soft center basque"),
+        e("Hong Kong Egg Waffle", "bubble waffle", "gai daan jai", "eggette", "puff waffle", "puffle", "crispy ball waffle", "street egg waffle"),
+        e("Tanghulu", "candied fruit skewer", "sugar coated strawberry", "hawthorn skewer", "glass candy fruit", "crunchy glaze berry", "chinese sugar skewer", "shiny fruit stick"),
         e("Macarons", "french macarons", "laduree macarons", "almond macarons", "box of macarons", "pastel macarons", "pistachio macaron", "daan go macarons"),
         e("Dango", "mitarashi dango", "hanami dango", "sweet soy skewer", "pink white green", "rice dumpling stick", "japanese mochi stick", "grilled dango"),
-        e("Panna Cotta", "italian milk pudding", "vanilla panna cotta", "berry coulis pudding", "cooked cream", "silky gelatin cup", "matcha panna cotta", "espresso panna cotta"),
         e("Affogato", "espresso over gelato", "coffee ice cream", "drowned gelato", "italian coffee sweet", "vanilla shot dessert", "cafe affogato", "espresso scoop"),
         e("Roll Cake", "swiss roll", "hokkaido roll cake", "matcha roll", "strawberry cream roll", "sponge jelly roll", "asian bakery roll", "spiral cream cake"),
         e("Chocolate-Covered Strawberries", "dipped strawberries", "tuxedo strawberries", "valentines berries", "choc dipped fruit", "fondue strawberries", "dark choc berries", "romantic berries"),
       ],
       deepCut: [
+        e("Ice cream with strawberry syrup", "strawberry syrup", "strawberry syrup drizzle", "ice cream with strawberry drizzle", "vanilla with strawberry syrup"),
+        e("Gelato popsicle", "gelato pop", "gelato freezie"),
         e("Strawberry Daifuku", "ichigo daifuku", "mochi berry", "red bean berry mochi", "fresh fruit mochi", "cream daifuku", "whole berry mochi", "japanese berry sweet", "daifuku"),
         e("Tofu Pudding", "douhua", "tofu fa", "tau foo fah", "sweet silky tofu", "ginger syrup tofu", "warm tofu dessert", "cantonese tofu bowl"),
         e("Black Sesame Soup", "ji ma wu", "warm sesame paste", "black sesame tong sui", "sweet nutty soup", "cantonese black soup", "ground sesame bowl", "toasted sesame sweet"),
         e("Red Bean Soup", "hong dou tang", "azuki sweet soup", "warm red bean", "tangerine peel bean", "cantonese bean dessert", "red bean sago", "lotus seed red bean"),
         e("Grass Jelly Dessert", "meet fresh", "xian cao", "herbal jelly bowl", "taro grass jelly", "boba grass jelly", "black jelly creamer", "cooling jelly sweet"),
         e("Pineapple Bun", "bolo bao", "sweet crust bun", "hk bakery bun", "sugar top bread", "crisp top milk bun", "melon pan cousin", "chinese sweet bun"),
+        e("Panna Cotta", "italian milk pudding", "vanilla panna cotta", "berry coulis pudding", "cooked cream", "silky gelatin cup", "matcha panna cotta", "espresso panna cotta"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Dulce de leche", "dulce de leche popsicle", "dulce de leche croissant, dolce de leches, dulce de leche pastry"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1185,6 +1123,7 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Cereal", "bowl of cereal", "frosted flakes", "honey nut cheerios", "fruit loops", "cinnamon toast crunch", "milk and cereal", "cold breakfast box"),
       ],
       schooler: [
+        e("Plain bun", "breakfast bun", "steamed bun"),
         e("Chicken and Waffles", "fried chicken waffle", "hot honey chicken", "southern brunch", "syrup chicken waffle", "buttermilk chicken", "savory sweet waffle", "maple fried chicken"),
         e("Steak and Eggs", "ribeye and eggs", "breakfast steak", "sirloin brunch", "diner steak eggs", "morning steak plate", "seared steak eggs", "protein brunch"),
         e("Acai Bowl", "acai berry bowl", "frozen acai", "superfood bowl", "peanut butter acai", "purple smoothie bowl", "granola acai", "brazilian berry bowl"),
@@ -1193,9 +1132,6 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("English Muffin", "toasted english muffin", "butter nook cranny", "jam english muffin", "bays english muffin", "split toasted round", "morning muffin bread", "crispy english round"),
         e("Toast and Jam", "buttered toast", "sourdough toast", "strawberry jam toast", "peanut butter toast", "marmalade toast", "multigrain toast", "classic diner toast"),
         e("Congee", "jook", "rice porridge", "pork century congee", "chicken congee", "fish congee", "morning rice soup", "cantonese porridge"),
-        e("Har Gow", "shrimp dumplings", "crystal shrimp", "dim sum shrimp", "translucent dumpling", "steamed prawn pocket", "pleated shrimp", "bamboo shrimp"),
-        e("Siu Mai", "shumai", "pork shrimp dumpling", "yellow wrapper dimsum", "open top dumpling", "roe topped dumpling", "steamed pork cup", "dim sum classic"),
-        e("Cheong Fun", "rice noodle roll", "shrimp rice roll", "beef rice roll", "steamed silky roll", "sweet soy roll", "dim sum sheet roll", "youtiao rice roll"),
         e("Turnip Cake", "lo bak go", "radish cake", "pan fried turnip", "dim sum radish square", "crispy chinese cake", "xo turnip cake", "savory daikon cake"),
       ],
       rare: [
@@ -1204,112 +1140,76 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Char Siu Bao", "bbq pork bun", "steamed pork bun", "baked pork bun", "sweet roast pork bao", "fluffy dim sum bun", "cantonese pork bun", "red pork bun"),
       ],
       deepCut: [
+        e("Har Gow", "shrimp dumplings", "crystal shrimp", "dim sum shrimp", "translucent dumpling", "steamed prawn pocket", "pleated shrimp", "bamboo shrimp"),
+        e("Siu Mai", "shumai", "pork shrimp dumpling", "yellow wrapper dimsum", "open top dumpling", "roe topped dumpling", "steamed pork cup", "dim sum classic"),
+        e("Cheong Fun", "rice noodle roll", "shrimp rice roll", "beef rice roll", "steamed silky roll", "sweet soy roll", "dim sum sheet roll", "youtiao rice roll"),
         e("Onigiri", "japanese rice ball", "salmon onigiri", "tuna mayo rice ball", "breakfast triangle", "nori rice grab", "konbini breakfast", "plum omusubi"),
-        e("Eggs Royale", "salmon benedict", "smoked salmon benny", "fish eggs benedict", "luxury salmon brunch", "atlantic benny", "hollandaise salmon", "hemingway eggs", "smoked salmon eggs benedict", "eggs benedict with smoked salmon", "eggs benedict with salmon"),
         e("Soft-Boiled Eggs", "jammy eggs", "dippy eggs", "runny eggs soldiers", "6 minute egg", "egg cup spoon", "onsen tamago", "molten yolk egg"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Eggs Royale", "salmon benedict", "smoked salmon benny", "fish eggs benedict", "luxury salmon brunch", "atlantic benny", "hollandaise salmon", "hemingway eggs", "smoked salmon eggs benedict", "eggs benedict with smoked salmon", "eggs benedict with salmon", "smoked salmon eggs benny"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
-  {
-    id: "q-22-dish-made-before",
-    promptText: "Name a dish that I’ve made before.",
-    featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
-    answers: {
-      plankton: [
-        e("Scrambled Eggs", "eggs and toast", "morning eggs", "butter eggs", "fluffy scramble", "cheesy scramble", "pan scrambled eggs", "breakfast eggs"),
-        e("Grilled Cheese", "melted cheese toast", "cheese sandwich", "butter toastie", "cheddar toastie", "crispy cheese bread", "pan fried cheddar", "diner grilled cheese"),
-        e("Instant Ramen", "shin ramyun", "buldak noodles", "indomie", "packaged ramen", "upgraded ramen", "late night noodles", "cup noodles"),
-        e("Fried Rice", "egg fried rice", "leftover rice fry", "soy fried rice", "chicken fried rice", "shrimp fried rice", "garlic fried rice", "spam fried rice"),
-        e("Steak", "pan seared steak", "ribeye steak", "cast iron steak", "butter basted ribeye", "striploin", "garlic thyme steak", "sirloin dinner"),
-        e("Chicken Stir-Fry", "teriyaki stir fry", "veggie chicken wok", "soy stir fry", "weeknight stir fry", "garlic chicken fry", "broccoli chicken pan", "asian chicken pan"),
-      ],
-      tooClever: [
-        e("Bacon and Eggs", "sunny side bacon", "classic breakfast", "diner plate home", "crispy bacon eggs", "fried egg bacon", "morning fry up", "ham and eggs"),
-        e("Chicken Noodle Soup", "homestyle soup", "sick day soup", "broth noodle soup", "carrot celery soup", "pot chicken soup", "comforting soup", "shredded chicken soup"),
-        e("Baked Salmon", "pan seared salmon", "oven salmon", "garlic butter salmon", "lemon dill salmon", "air fryer salmon", "honey garlic salmon", "salmon fillet"),
-      ],
-      schooler: [
-        e("Japanese Curry", "katsu curry", "golden curry blocks", "vermont curry", "carrot potato curry", "kare raisu", "thick brown curry", "curry over rice"),
-        e("Kimchi Fried Rice", "kimchi bokkeumbap", "spicy kimchi rice", "spam kimchi fry", "fried egg kimchi", "gochujang rice fry", "korean leftover rice", "cheesy kimchi pan"),
-        e("Tteokbokki", "spicy rice cakes", "cheesy rice cakes", "korean street pot", "fish cake stew", "gochujang tubes", "rabokki pot", "chewy spicy cakes"),
-      ],
-      rare: [
-        e("Japchae", "korean glass noodles", "sweet potato noodles", "sesame veggie noodle", "chewy clear noodles", "beef japchae", "soy garlic noodles", "party glass noodles"),
-        e("Udon Noodle Soup", "thick chewy noodles", "kake udon", "nabeyaki udon", "beef udon bowl", "dashi udon pot", "curry udon", "tempura udon"),
-        e("Braised Pork Belly", "hong shao rou", "red braised pork", "soy caramel pork", "melt in mouth belly", "dongpo pork", "shanghainese pork", "glazed pork cubes"),
-      ],
-      deepCut: [
-        e("Homemade Congee", "from scratch jook", "rice porridge pot", "chicken ginger congee", "preserved egg congee", "slow simmered rice", "sick day rice", "cantonese home jook"),
-        e("Spam and Egg Rice", "fried spam bowl", "crispy spam rice", "sunny egg spam", "soy glaze spam", "comfort pantry bowl", "late night spam", "pan seared luncheon"),
-        e("Avocado Egg Toast", "smashed avo poached", "runny egg avo toast", "sourdough avo egg", "everything seasoning avo", "chili oil avo toast", "brunch toast home", "crispy toast avo"),
-        e("Pan-Fried Dumplings", "homemade potstickers", "frozen gyoza skirt", "crispy lace dumplings", "dumpling skirt pan", "steamed fried gyoza", "chili oil dumplings", "crispy bottom bites"),
-        e("Wonton Noodle Soup", "hk wonton soup", "shrimp wonton bowl", "egg noodle wontons", "yellow chive soup", "cantonese wonton", "broth pork wonton", "thin skin dumplings"),
-      ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
-    },
-  },
-  {
-    id: "q-23-favorite-song",
-    promptText: "Name a song that I love listening to.",
-    featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
-    answers: {
-      plankton: [
-        e("Idol", "yoasobi idol", "oshi no ko op", "oshi no ko opening", "ai hoshino song", "idol yoasobi", "aidoru", "oshinoko op1", "oshi no ko theme", "yoasobi viral hit", "muteki no egao", "idoru yoasobi", "hoshino ai anthem", "anime of the year op", "starry eyes song"),
-        e("Usseewa", "ado usseewa", "ussewa", "shut up song", "ado shut up", "ado debut song", "shut up ado", "ado anger song", "syudou ado", "haah usseewa", "usseewa viral", "ado signature song", "schoolgirl rebel song"),
-        e("Kick Back", "kenshi yonezu kick back", "chainsaw man op", "chainsaw man opening", "csm op", "doryoku mirai a beautiful star", "yonezu kick back", "csm opening", "denji opening", "daiki tsuneta yonezu", "kickback chainsaw man", "power denji song", "kicking back csm", "happy luck konnichiwa"),
-        e("Shinunoga E-Wa", "fujii kaze shinunoga ewa", "i would rather die", "fujii kaze viral song", "shinunoga", "rather die song", "fujii kaze ballad", "i would die for you fujii", "watashi no saigo wa", "kaze viral tiktok", "tiktok jpop ballad", "shinunoga piano"),
-        e("Last Surprise", "persona 5 last surprise", "p5 last surprise", "p5r last surprise", "youll never see it coming", "never see it coming", "p5 battle theme", "you will never see it coming", "persona 5 battle song", "lyn last surprise", "phantom thieves battle", "p5 standard battle", "shoji meguro last surprise"),
-        e("Beneath the Mask", "persona 5 beneath the mask", "p5 beneath the mask", "p5r beneath the mask", "p5 rainy theme", "leblanc theme", "where have you been", "persona 5 chill theme", "leblanc cafe song", "p5 night theme", "rainy day persona", "lyn beneath the mask", "tokyo rain p5", "where have you been been searching"),
-        e("Specialz", "king gnu specialz", "jjk shibuya op", "jujutsu kaisen shibuya opening", "you are my special", "jjk op4", "specialz jjk", "youre my special", "shibuya incident op", "jujutsu kaisen op4", "king gnu jjk", "sukuna theme meme", "specialz opening", "yuji breakdown song"),
-      ],
-      tooClever: [
-        e("Stay With Me", "mayonaka no door", "miki matsubara stay with me", "mayonaka no doa", "stay with me city pop", "matsubara stay with me", "mayonaka no door stay with me", "stay with me matsubara", "mayonaka city pop", "midnight door", "80s japanese ballad", "miki matsubara classic", "city pop tiktok hit", "door to midnight"),
-        e("Unravel", "tk unravel", "tokyo ghoul op", "tokyo ghoul opening", "oshiete oshiete yo", "tk from ling tosite sigure unravel", "unravel acoustic", "tokyo ghoul theme", "kaneki song", "oshiete yo", "ling tosite sigure unravel", "sad anime piano", "ghoul opening", "unravel meme song"),
-        e("Color Your Night", "persona 3 reload color your night", "p3r color your night", "p3r night theme", "color your night p3r", "midnight walks persona", "p3 reload night song", "p3r night song", "persona 3 evening theme", "i dont wanna be here p3r", "tatsumi port night", "lotus juice color your night", "azumi color your night", "p3 reload evening"),
-        e("Rivers in the Desert", "persona 5 rivers in the desert", "p5 rivers in the desert", "p5r rivers in the desert", "shido boss theme", "heart beat for tin man", "rivers p5", "p5 shido theme", "persona 5 boss song", "desert river p5", "lyn rivers in the desert", "cruise ship boss theme", "p5 final boss song"),
-        e("Life Will Change", "persona 5 life will change", "p5 life will change", "p5r life will change", "calling card theme", "heist theme p5", "its not a game", "p5 heist song", "persona 5 royal calling card", "steal your heart song", "infiltration theme p5", "lyn life will change", "phantom thief heist"),
-        e("Sparkle", "radwimps sparkle", "your name sparkle", "kimi no na wa sparkle", "sparkle movie ver", "radwimps kimi no na wa", "kimi no na wa theme", "comet scene song", "taki mitsuha sparkle", "radwimps piano ballad", "your name climax song", "makoto shinkai sparkle", "unmei da toka"),
-        e("Show", "ado show", "show ado", "usj halloween song ado", "ado usj song", "show universal studios japan", "ado show song", "usj zombie dance", "giga show ado", "rat tat tat ado", "universal japan ado", "show halloween ado", "ado banger"),
-        e("Bohemian Rhapsody", "queen bohemian rhapsody", "mama just killed a man", "galileo figaro", "bohemian rhapsody karaoke", "queen classic karaoke", "scaramouche", "queen rock opera", "is this the real life", "freddie mercury classic", "wayne world song", "scaramouche fandango", "bismillah queen", "classic rock karaoke"),
-      ],
-      schooler: [
-        e("Lemon", "kenshi yonezu lemon", "unnatural theme", "yonezu lemon", "lemon japanese song", "ano hi no kanashimi", "kenshi lemon", "yonezu ballad", "lemon drama theme", "japanese karaoke #1", "bitter lemon smell", "we will never forget yonezu"),
-        e("Matsuri", "fujii kaze matsuri", "festival fujii kaze", "matsuri kaze", "fujii kaze festival", "dance matsuri", "japanese festival song", "kaze matsuri dance", "matsuri tiktok", "fujii kaze dance", "happy festival song"),
-        e("It's Going Down Now", "p3r battle theme", "persona 3 reload battle theme", "disturbing the peace", "look into my eyes p3r", "its going down now p3r", "azumi takahashi lotus juice battle", "disturbing the peace song", "look into my eyes", "p3r ambush theme", "now i hold up the sky", "lotus juice p3r", "persona 3 reload battle", "going down now persona"),
-        e("Mass Destruction", "p3 mass destruction", "persona 3 mass destruction", "baby baby baby persona", "p3 battle theme", "p3r mass destruction", "lotus juice mass destruction", "baby baby baby p3", "persona 3 classic battle", "ooh yeah dada", "p3 ambush song", "orig mass destruction", "sees battle theme"),
-        e("I Believe", "p5r i believe", "persona 5 royal i believe", "royal final palace theme", "maruki calling card theme", "i believe lyn", "p5r climax song", "persona 5 royal climax", "maruki calling card", "third semester theme", "p5r true heist song", "final calling card p5r", "lyn i believe"),
-        e("Nandemonaiya", "radwimps nandemonaiya", "your name ending", "kimi no na wa ending", "mitsuha taki song", "it's nothing radwimps", "nandemonaiya movie ver", "your name credits song", "it is nothing", "kamishiraishi nandemonaiya", "mitsuha stairs scene", "kimi no na wa outro", "taki meets mitsuha"),
-        e("Suzume", "suzume no tojimari", "radwimps toaka suzume", "toaka suzume", "suzume locking up", "ru ru ru suzume", "suzume anime song", "suzume theme", "door locking movie song", "radwimps suzume", "toaka vocals", "shinkai suzume op", "ru ru ru anime"),
-        e("Die With a Smile", "lady gaga bruno mars", "bruno mars lady gaga", "die with a smile duet", "if the world was ending id wanna be next to you", "gaga bruno ballad", "gaga and bruno", "bruno mars ballad", "lady gaga duet", "world ending duet", "slow dance pop hit", "die with a smile karaoke"),
-      ],
-      rare: [
-        e("Aishite Aishite Aishite", "love me love me love me ado", "ado aishite", "kikuo aishite", "aishite x3", "aishite ado cover", "love me x3", "ado live cover", "kikuo vocaloid", "love me love me song", "creepy vocaloid ado", "aishite scream live", "hatsune miku classic ado"),
-        e("Gira Gira", "ado gira gira", "giragira ado", "teniwoha ado", "ado glitter song", "gira gira song", "ado mirror song", "teniwoha gira gira", "ado ballad rock", "ugly face gira gira", "kyogen gira gira", "sparkle bright ado"),
-        e("Kirari", "fujii kaze kirari", "honda vezel song", "kirari kaze", "fujii kaze sparkle", "kaze car commercial", "kirari pop track", "love all serve all kirari", "sarari to kirari", "dazzling fujii kaze"),
-        e("Peace Sign", "kenshi yonezu peace sign", "mha op2", "my hero academia opening 2", "boku no hero op2", "yonezu peace sign", "my hero op2", "deku opening 2", "kenshi yonezu mha", "peace sign anime", "bnha opening 2", "yonezu rock op"),
-        e("Night Dancer", "imase night dancer", "doshite mo imase", "night dancer jpop", "imase viral song", "night dancer tiktok", "doshite mo yoru", "jpop dance trend", "city pop revival imase", "night dancer karaoke", "imase debut hit"),
-        e("Full Moon Full Life", "p3r opening", "persona 3 reload opening", "full moon full life p3r", "p3 reload op", "azumi takahashi lotus juice op", "persona 3 reload op", "p3r title song", "tatsumi moon song", "p3r opening cinematic", "full moon p3", "reload opening theme"),
-        e("Ditto", "newjeans ditto", "stay in the middle newjeans", "ditto kpop", "ban heesoo ditto", "newjeans winter song", "omg single album", "say it ditto", "kpop nostalgic bop", "newjeans camcorder mv", "ra ta ta ta heart"),
-      ],
-      deepCut: [
-        e("The Rumbling", "sim the rumbling", "aot s4 p2 op", "attack on titan rumbling", "rumbling opening", "if i lose it all slip and fall", "aot final season op2", "beware coming for you", "rumbling metal op", "sim attack on titan", "titan march op", "eren rumbling song"),
-        e("The Whims of Fate", "p5 casino theme", "sae palace theme", "persona 5 casino palace", "whims of fate lyn", "champagne flutes persona", "sae nijima palace", "persona 5 casino song", "champagne flutes and dinner suits", "whims of fate p5", "lyn casino palace", "give in to temptation p5"),
-        e("Kimi no Kioku", "memories of you", "persona 3 ending", "p3 ending theme", "p3r ending", "kimi no kioku yumi kawamura", "persona 3 ending song", "memories of you p3", "aigis rooftop song", "p3 graduation ending", "p3r credits song", "yumi kawamura p3"),
-        e("Infinitely Falling", "fly by midnight infinitely falling", "fbm infinitely falling", "infinitely falling fbm", "fly by midnight pop", "fly by midnight single", "fbm indie pop", "justin slavo falling", "infinitely falling track", "retro pop fbm", "fbm concert fave"),
-        e("Borrow Your Time", "fly by midnight borrow your time", "fbm borrow your time", "borrow your time fbm", "fly by midnight romantic", "fly by midnight ballad", "fbm love song", "synth pop fbm", "justin bryte borrow", "fbm sweet song", "late night fbm"),
-      ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
-    },
-  },
+  // {
+  //   id: "q-23-favorite-song",
+  //   promptText: "Name a song that I love listening to.",
+  //   featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
+  //   answers: {
+  //     plankton: [
+  //       e("Idol", "yoasobi idol", "oshi no ko op", "oshi no ko opening", "ai hoshino song", "idol yoasobi", "aidoru", "oshinoko op1", "oshi no ko theme", "yoasobi viral hit", "muteki no egao", "idoru yoasobi", "hoshino ai anthem", "anime of the year op", "starry eyes song"),
+  //       e("Usseewa", "ado usseewa", "ussewa", "shut up song", "ado shut up", "ado debut song", "shut up ado", "ado anger song", "syudou ado", "haah usseewa", "usseewa viral", "ado signature song", "schoolgirl rebel song"),
+  //       e("Kick Back", "kenshi yonezu kick back", "chainsaw man op", "chainsaw man opening", "csm op", "doryoku mirai a beautiful star", "yonezu kick back", "csm opening", "denji opening", "daiki tsuneta yonezu", "kickback chainsaw man", "power denji song", "kicking back csm", "happy luck konnichiwa"),
+  //       e("Shinunoga E-Wa", "fujii kaze shinunoga ewa", "i would rather die", "fujii kaze viral song", "shinunoga", "rather die song", "fujii kaze ballad", "i would die for you fujii", "watashi no saigo wa", "kaze viral tiktok", "tiktok jpop ballad", "shinunoga piano"),
+  //       e("Last Surprise", "persona 5 last surprise", "p5 last surprise", "p5r last surprise", "youll never see it coming", "never see it coming", "p5 battle theme", "you will never see it coming", "persona 5 battle song", "lyn last surprise", "phantom thieves battle", "p5 standard battle", "shoji meguro last surprise"),
+  //       e("Beneath the Mask", "persona 5 beneath the mask", "p5 beneath the mask", "p5r beneath the mask", "p5 rainy theme", "leblanc theme", "where have you been", "persona 5 chill theme", "leblanc cafe song", "p5 night theme", "rainy day persona", "lyn beneath the mask", "tokyo rain p5", "where have you been been searching"),
+  //       e("Specialz", "king gnu specialz", "jjk shibuya op", "jujutsu kaisen shibuya opening", "you are my special", "jjk op4", "specialz jjk", "youre my special", "shibuya incident op", "jujutsu kaisen op4", "king gnu jjk", "sukuna theme meme", "specialz opening", "yuji breakdown song"),
+  //     ],
+  //     tooClever: [
+  //       e("Stay With Me", "mayonaka no door", "miki matsubara stay with me", "mayonaka no doa", "stay with me city pop", "matsubara stay with me", "mayonaka no door stay with me", "stay with me matsubara", "mayonaka city pop", "midnight door", "80s japanese ballad", "miki matsubara classic", "city pop tiktok hit", "door to midnight"),
+  //       e("Unravel", "tk unravel", "tokyo ghoul op", "tokyo ghoul opening", "oshiete oshiete yo", "tk from ling tosite sigure unravel", "unravel acoustic", "tokyo ghoul theme", "kaneki song", "oshiete yo", "ling tosite sigure unravel", "sad anime piano", "ghoul opening", "unravel meme song"),
+  //       e("Color Your Night", "persona 3 reload color your night", "p3r color your night", "p3r night theme", "color your night p3r", "midnight walks persona", "p3 reload night song", "p3r night song", "persona 3 evening theme", "i dont wanna be here p3r", "tatsumi port night", "lotus juice color your night", "azumi color your night", "p3 reload evening"),
+  //       e("Rivers in the Desert", "persona 5 rivers in the desert", "p5 rivers in the desert", "p5r rivers in the desert", "shido boss theme", "heart beat for tin man", "rivers p5", "p5 shido theme", "persona 5 boss song", "desert river p5", "lyn rivers in the desert", "cruise ship boss theme", "p5 final boss song"),
+  //       e("Life Will Change", "persona 5 life will change", "p5 life will change", "p5r life will change", "calling card theme", "heist theme p5", "its not a game", "p5 heist song", "persona 5 royal calling card", "steal your heart song", "infiltration theme p5", "lyn life will change", "phantom thief heist"),
+  //       e("Sparkle", "radwimps sparkle", "your name sparkle", "kimi no na wa sparkle", "sparkle movie ver", "radwimps kimi no na wa", "kimi no na wa theme", "comet scene song", "taki mitsuha sparkle", "radwimps piano ballad", "your name climax song", "makoto shinkai sparkle", "unmei da toka"),
+  //       e("Show", "ado show", "show ado", "usj halloween song ado", "ado usj song", "show universal studios japan", "ado show song", "usj zombie dance", "giga show ado", "rat tat tat ado", "universal japan ado", "show halloween ado", "ado banger"),
+  //       e("Bohemian Rhapsody", "queen bohemian rhapsody", "mama just killed a man", "galileo figaro", "bohemian rhapsody karaoke", "queen classic karaoke", "scaramouche", "queen rock opera", "is this the real life", "freddie mercury classic", "wayne world song", "scaramouche fandango", "bismillah queen", "classic rock karaoke"),
+  //     ],
+  //     schooler: [
+  //       e("Lemon", "kenshi yonezu lemon", "unnatural theme", "yonezu lemon", "lemon japanese song", "ano hi no kanashimi", "kenshi lemon", "yonezu ballad", "lemon drama theme", "japanese karaoke #1", "bitter lemon smell", "we will never forget yonezu"),
+  //       e("Matsuri", "fujii kaze matsuri", "festival fujii kaze", "matsuri kaze", "fujii kaze festival", "dance matsuri", "japanese festival song", "kaze matsuri dance", "matsuri tiktok", "fujii kaze dance", "happy festival song"),
+  //       e("It's Going Down Now", "p3r battle theme", "persona 3 reload battle theme", "disturbing the peace", "look into my eyes p3r", "its going down now p3r", "azumi takahashi lotus juice battle", "disturbing the peace song", "look into my eyes", "p3r ambush theme", "now i hold up the sky", "lotus juice p3r", "persona 3 reload battle", "going down now persona"),
+  //       e("Mass Destruction", "p3 mass destruction", "persona 3 mass destruction", "baby baby baby persona", "p3 battle theme", "p3r mass destruction", "lotus juice mass destruction", "baby baby baby p3", "persona 3 classic battle", "ooh yeah dada", "p3 ambush song", "orig mass destruction", "sees battle theme"),
+  //       e("I Believe", "p5r i believe", "persona 5 royal i believe", "royal final palace theme", "maruki calling card theme", "i believe lyn", "p5r climax song", "persona 5 royal climax", "maruki calling card", "third semester theme", "p5r true heist song", "final calling card p5r", "lyn i believe"),
+  //       e("Nandemonaiya", "radwimps nandemonaiya", "your name ending", "kimi no na wa ending", "mitsuha taki song", "it's nothing radwimps", "nandemonaiya movie ver", "your name credits song", "it is nothing", "kamishiraishi nandemonaiya", "mitsuha stairs scene", "kimi no na wa outro", "taki meets mitsuha"),
+  //       e("Suzume", "suzume no tojimari", "radwimps toaka suzume", "toaka suzume", "suzume locking up", "ru ru ru suzume", "suzume anime song", "suzume theme", "door locking movie song", "radwimps suzume", "toaka vocals", "shinkai suzume op", "ru ru ru anime"),
+  //       e("Die With a Smile", "lady gaga bruno mars", "bruno mars lady gaga", "die with a smile duet", "if the world was ending id wanna be next to you", "gaga bruno ballad", "gaga and bruno", "bruno mars ballad", "lady gaga duet", "world ending duet", "slow dance pop hit", "die with a smile karaoke"),
+  //     ],
+  //     rare: [
+  //       e("Aishite Aishite Aishite", "love me love me love me ado", "ado aishite", "kikuo aishite", "aishite x3", "aishite ado cover", "love me x3", "ado live cover", "kikuo vocaloid", "love me love me song", "creepy vocaloid ado", "aishite scream live", "hatsune miku classic ado"),
+  //       e("Gira Gira", "ado gira gira", "giragira ado", "teniwoha ado", "ado glitter song", "gira gira song", "ado mirror song", "teniwoha gira gira", "ado ballad rock", "ugly face gira gira", "kyogen gira gira", "sparkle bright ado"),
+  //       e("Kirari", "fujii kaze kirari", "honda vezel song", "kirari kaze", "fujii kaze sparkle", "kaze car commercial", "kirari pop track", "love all serve all kirari", "sarari to kirari", "dazzling fujii kaze"),
+  //       e("Peace Sign", "kenshi yonezu peace sign", "mha op2", "my hero academia opening 2", "boku no hero op2", "yonezu peace sign", "my hero op2", "deku opening 2", "kenshi yonezu mha", "peace sign anime", "bnha opening 2", "yonezu rock op"),
+  //       e("Night Dancer", "imase night dancer", "doshite mo imase", "night dancer jpop", "imase viral song", "night dancer tiktok", "doshite mo yoru", "jpop dance trend", "city pop revival imase", "night dancer karaoke", "imase debut hit"),
+  //       e("Full Moon Full Life", "p3r opening", "persona 3 reload opening", "full moon full life p3r", "p3 reload op", "azumi takahashi lotus juice op", "persona 3 reload op", "p3r title song", "tatsumi moon song", "p3r opening cinematic", "full moon p3", "reload opening theme"),
+  //       e("Ditto", "newjeans ditto", "stay in the middle newjeans", "ditto kpop", "ban heesoo ditto", "newjeans winter song", "omg single album", "say it ditto", "kpop nostalgic bop", "newjeans camcorder mv", "ra ta ta ta heart"),
+  //     ],
+  //     deepCut: [
+  //       e("The Rumbling", "sim the rumbling", "aot s4 p2 op", "attack on titan rumbling", "rumbling opening", "if i lose it all slip and fall", "aot final season op2", "beware coming for you", "rumbling metal op", "sim attack on titan", "titan march op", "eren rumbling song"),
+  //       e("The Whims of Fate", "p5 casino theme", "sae palace theme", "persona 5 casino palace", "whims of fate lyn", "champagne flutes persona", "sae nijima palace", "persona 5 casino song", "champagne flutes and dinner suits", "whims of fate p5", "lyn casino palace", "give in to temptation p5"),
+  //       e("Kimi no Kioku", "memories of you", "persona 3 ending", "p3 ending theme", "p3r ending", "kimi no kioku yumi kawamura", "persona 3 ending song", "memories of you p3", "aigis rooftop song", "p3 graduation ending", "p3r credits song", "yumi kawamura p3"),
+  //       e("Infinitely Falling", "fly by midnight infinitely falling", "fbm infinitely falling", "infinitely falling fbm", "fly by midnight pop", "fly by midnight single", "fbm indie pop", "justin slavo falling", "infinitely falling track", "retro pop fbm", "fbm concert fave"),
+  //       e("Borrow Your Time", "fly by midnight borrow your time", "fbm borrow your time", "borrow your time fbm", "fly by midnight romantic", "fly by midnight ballad", "fbm love song", "synth pop fbm", "justin bryte borrow", "fbm sweet song", "late night fbm"),
+  //     ],
+  //     beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+  //   },
+  // },
   {
     id: "q-24-artist-band-playlist",
     promptText: "Name an artist, band, or playlist I listen to on repeat.",
     featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
     answers: {
       plankton: [
-        e("Ado", "ado utaite", "ado japanese singer", "uta singer", "usseewa singer", "ado live", "ado japan", "ado tour", "kyogen singer", "one piece uta", "chando ado", "ado blue rose", "show singer", "jpop powerhouse"),
-        e("YOASOBI", "ayase ikura", "lilas ikuta ayase", "yoasobi duo", "idol duo", "yoasobi japan", "ayase producer", "lilas ikuta", "ikura yoasobi", "the book album", "novel into music duo", "jpop superstar duo", "yusha duo"),
         e("Kenshi Yonezu", "hachi", "yonezu kenshi", "kick back singer", "lemon singer", "kenshi", "yonezu", "vocaloid hachi", "stray sheep album", "lost corner album", "lemon artist", "chainsaw man singer", "japanese songwriter"),
         e("Fujii Kaze", "kaze fujii", "shinunoga ewa singer", "matsuri singer", "fujii", "kaze", "okayama singer", "help ever hurt never", "love all serve all", "kirari artist", "piano jpop artist", "hehn lalsa"),
         e("Fly By Midnight", "fbm", "justin and slavo", "justin bryte slavo", "fbm duo", "fly by midnight band", "indie pop duo fbm", "retro indie pop duo", "justin bryte", "slavo", "infinitely falling duo", "no choice duo", "fbm live", "la pop duo"),
@@ -1319,36 +1219,56 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("RADWIMPS", "yojiro noda", "your name band", "suzume band", "radwimps japan", "kimi no na wa band", "shinkai movie band", "weathering with you band", "zenzenzense band", "sparkle band", "japanese rock band", "your name ost"),
       ],
       tooClever: [
-        e("Lyn Inaizumi", "lyn", "persona 5 singer", "p5 vocalist", "last surprise singer", "inaizumi lyn", "p5r singer", "persona royal vocalist", "rivers in the desert singer", "beneath the mask singer", "jazz soul persona"),
+        e("Yena", "catch catch"),
+        e("YOASOBI", "ayase ikura", "lilas ikuta ayase", "yoasobi duo", "idol duo", "yoasobi japan", "ayase producer", "lilas ikuta", "ikura yoasobi", "the book album", "novel into music duo", "jpop superstar duo", "yusha duo"),
+        e("Ado", "ado utaite", "ado japanese singer", "uta singer", "usseewa singer", "ado live", "ado japan", "ado tour", "kyogen singer", "one piece uta", "chando ado", "ado blue rose", "show singer", "jpop powerhouse"),
+      ],
+      schooler: [
+        e("Stray Kids", "skz"),
+        e("ADELA", "aint in la", "nicole kidman"),
+        e("Jeremy Zucker", "zucker", "all the kids are depressed", "come thru", "comethru"),
+        e("lauv", "i like me better", "paris in the rain", "im so tired", "im so tired of love songs"),
+        e("aespa", "easpa"),
+        e("ENHYPEN", "enpyhen", "enhyphen"),
+        e("Kep1er", "kepler", "kepl1er"),
+        e("izna", "isna"),
         e("King Gnu", "daiki tsuneta", "satoru iguchi", "specialz band", "king gnu japan", "millennium parade band", "ceremony album", "hakujitsu band", "boy king gnu", "jjk band", "japanese alt rock", "tsuneta iguchi"),
         e("LiSA", "risa oribe", "demon slayer singer", "gurenge singer", "sao singer", "lisa anime singer", "crossing field singer", "homura singer", "sword art online singer", "anime rock queen", "gurenge artist", "li sa japan"),
         e("Eve", "eve utaite", "kaikai kitan singer", "dramaturgy singer", "eve jpop", "eve mv", "eve japan", "bunka album", "otogi album", "smile eve", "jujutsu kaisen op1 singer", "animated mv artist"),
         e("Laufey", "laufey lin jonsdottir", "lauvers", "jazz pop singer", "from the start singer", "icelandic jazz pop", "bewitched album", "everything i know about love", "icelandic singer", "modern jazz pop", "valentine singer", "laufey cello"),
         e("BTS", "bangtan", "bangtan sonyeondan", "rm jin suga jhope jimin v jungkook", "army kpop", "bts group", "dynamite group", "butter group", "love yourself kpop", "spring day group", "korean boyband", "bighit bts"),
-      ],
-      schooler: [
+        e("TXT", "tomorrow by together", "tomorrow x together", "yeonjun", "soobin", "huening kai", "beomgyu", "taehyun"),
         e("Yorushika", "n buna suis", "haru band", "yorushika duo", "thats why i gave up on music", "say it yorushika", "plagiarism album", "ghost in a flower", "sunny band", "jrock duo", "nbuna"),
-        e("milet", "milet japan", "frieren ed singer", "anytime anywhere singer", "milet ranking of kings", "inside you singer", "ordinary days milet", "us milet", "frieren outro singer", "vinland saga singer", "jpop husky voice"),
-        e("Lotus Juice", "lj persona", "p3 rapper", "persona 3 rapper", "mass destruction rapper", "lj", "persona rapper", "p3 reload rapper", "color your night rapper", "it's going down now rapper", "english rap persona", "p3r hype man"),
-        e("Azumi Takahashi", "takahashi azumi", "p3r vocalist", "p3 reload singer", "its going down now singer", "azumi", "reload vocalist", "full moon full life singer", "persona 3 reload singer", "soulful persona voice", "takahashi p3r"),
         e("Coldplay", "chris martin", "viva la vida band", "yellow band", "music of the spheres", "fix you band", "clocks band", "paradise band", "a sky full of stars", "scientist band", "british stadium rock"),
       ],
       rare: [
-        e("Hiroyuki Sawano", "sawano hiroyuki", "aot composer", "attack on titan composer", "sawanohiroyuki nzk", "kill la kill composer", "you see big girl", "vogel im kafig", "sawano drop", "86 composer", "solo leveling composer", "epic anime ost"),
+        e("ILLIT", "ilit"),
+        e("CORTIS", "go cortis", "red red", "redred"),
+        e("Fly by Midnight", "fbm"),
         e("Joe Hisaishi", "ghibli composer", "miyazaki composer", "mamoru fujisawa", "spirited away composer", "merry go round of life", "one summers day", "totoro composer", "howls castle music", "japanese film composer", "hisaishi symphony"),
-        e("Gen Hoshino", "hoshino gen", "comedy spy x family", "koi dance singer", "sun gen hoshino", "kigeki singer", "pop virus", "yellow dancer", "doraemon gen", "jpop funk actor", "fushigi gen"),
         e("LE SSERAFIM", "fearnot", "antifragile group", "perfect night group", "sserafim", "smart kpop", "easy crazy hot", "unforgiven group", "fearless kpop", "source music group", "chaewon sakura kazuha"),
         e("Clairo", "claire cottrill", "sofia singer", "sling charm", "bedroom pop clairo", "pretty girl clairo", "juno clairo", "bags clairo", "sexy to someone", "soft indie pop", "immunity album"),
         e("Beabadoobee", "beatrice laus", "bea", "glue song singer", "coffee singer bea", "the perfect pair", "see you soon bea", "take a bite", "filipino british indie", "beatopia", "this is how tomorrow moves"),
       ],
       deepCut: [
+        e("A2O", "a2o lite", "a2o soul", "a two o"),
+        e("AKMU", "dinosaur"),
+        e("eaj", "day6 jae", "jae", "day6 eaj", "ejae"),
+        e("Lyn Inaizumi", "lyn", "persona 5 singer", "p5 vocalist", "last surprise singer", "inaizumi lyn", "p5r singer", "persona royal vocalist", "rivers in the desert singer", "beneath the mask singer", "jazz soul persona"),
+        e("milet", "milet japan", "frieren ed singer", "anytime anywhere singer", "milet ranking of kings", "inside you singer", "ordinary days milet", "us milet", "frieren outro singer", "vinland saga singer", "jpop husky voice"),
+        e("Lotus Juice", "lj persona", "p3 rapper", "persona 3 rapper", "mass destruction rapper", "lj", "persona rapper", "p3 reload rapper", "color your night rapper", "it's going down now rapper", "english rap persona", "p3r hype man"),
+        e("Azumi Takahashi", "takahashi azumi", "p3r vocalist", "p3 reload singer", "its going down now singer", "azumi", "reload vocalist", "full moon full life singer", "persona 3 reload singer", "soulful persona voice", "takahashi p3r"),
+        e("Gen Hoshino", "hoshino gen", "comedy spy x family", "koi dance singer", "sun gen hoshino", "kigeki singer", "pop virus", "yellow dancer", "doraemon gen", "jpop funk actor", "fushigi gen"),
+        e("Hiroyuki Sawano", "sawano hiroyuki", "aot composer", "attack on titan composer", "sawanohiroyuki nzk", "kill la kill composer", "you see big girl", "vogel im kafig", "sawano drop", "86 composer", "solo leveling composer", "epic anime ost"),
         e("Atlus Sound Team", "atlus sound", "persona soundtrack team", "atlus audio team", "metaphor soundtrack", "shin megami ost", "p3 p4 p5 ost", "metaphor refantazio ost", "game jazz soundtrack", "shihoko hirata team", "atlus music"),
         e("Anime OSTs Playlist", "anime soundtrack playlist", "anime ost playlist", "anime openings playlist", "anime op ed playlist", "anime study music", "shonen ost mix", "epic anime music", "anime background music", "anime piano covers", "weeb playlist", "crunchyroll vibes"),
         e("City Pop Classics Playlist", "city pop playlist", "80s japanese city pop playlist", "tokyo night city pop", "japanese funk playlist", "80s japan vibes", "midnight tokyo mix", "japanese disco mix", "retro tokyo playlist", "vaporwave origins", "sunset japan mix"),
         e("Late-Night Drive Playlist", "night drive playlist", "car ride playlist", "driving vibes playlist", "midnight drive mix", "cruising playlist", "after dark playlist", "highway cruise mix", "2am drive songs", "window down music", "nighttime vibes", "neon lights playlist"),
         e("Persona Chill & Study Playlist", "persona rain playlist", "persona lofi", "beneath the mask 10 hours", "persona rainy day playlist", "study beats playlist", "persona homework mix", "leblanc cafe loop", "rainy leblanc", "velvet room chill", "p5 study jazz", "cozy persona beats"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Tame Impala", "flower in a hurricane", "loser", "spiderman singer", "dracula"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1357,41 +1277,44 @@ export const QUESTIONS: RelationshipQuestion[] = [
     featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
     answers: {
       plankton: [
-        e("Connections", "nyt connections", "daily connections", "four categories game", "yellow green blue purple", "nytimes connections", "category puzzle", "word grouping game", "daily nyt puzzle", "purple category game", "connections daily", "4x4 word game"),
         e("Krillion", "krillion game", "krillion trivia", "krillion rarity", "beebillion inspiration", "puffer trivia", "rarity trivia", "obscure answer game", "deep cut trivia", "fish trivia game", "underwater trivia", "daily krillion", "krillion multiplayer"),
-        e("Persona 5 Royal", "p5r", "persona 5", "p5", "phantom thieves game", "joker persona game", "royal p5", "persona 5 switch", "atlus p5r", "ren amamiya game", "shibuya rpg", "metaverse jrpg", "p5r ps5"),
-        e("Super Smash Bros. Ultimate", "smash bros", "ssbu", "super smash bros", "smash ultimate", "smash switch", "smash ultimate switch", "final destination no items", "nintendo fighter", "platform fighter", "smash night", "captain falcon game", "ssbu tournament"),
         e("Monopoly", "monopoly deal", "monopoly board game", "boardwalk game", "property trading game", "go to jail game", "pass go collect 200", "classic board game", "park place game", "capitalist board game", "real estate board game"),
         e("Uno", "uno cards", "uno flip", "uno no mercy", "draw four game", "wild draw 4", "reverse card game", "skip card game", "mattel cards", "uno attack", "uno party", "stacking plus twos"),
         e("Codenames", "codenames duet", "codenames pictures", "spy word board game", "czech games codenames", "spymaster word game", "assassin card game", "red blue word grid", "two team word game", "one word hint game", "party word board game"),
-        e("Overcooked! 2", "overcooked", "overcooked all you can eat", "coop cooking game", "yelling kitchen game", "kitchen chaos game", "team17 cooking", "burn the kitchen game", "onion kingdom", "couch coop classic", "friendship tester game"),
-        e("It Takes Two", "itt", "hazelight coop game", "cody and may game", "best couple coop game", "couple coop game", "goty 2021", "ea originals coop", "elephant scene game", "split screen coop", "relationship game", "dr hakim game"),
-      ],
-      tooClever: [
-        e("Discord Golf", "putt party", "discord putt party", "golf discord activity", "mini golf discord", "putt party discord", "discord mini golf", "voice chat golf", "powerup mini golf", "discord activity golf", "golf with friends discord"),
-        e("Songspot", "songspot trivia", "music guessing daily", "daily song game", "daily music game", "song guessing app", "album cover trivia", "spot the song", "songspot daily", "music quiz game"),
-        e("Wordle", "nyt wordle", "5 letter word game", "five letter daily", "josh wardle game", "green yellow gray tiles", "daily five letter word", "nyt wordle daily", "word guessing daily", "wordle streak"),
+        e("Connections", "nyt connections", "daily connections", "four categories game", "yellow green blue purple", "nytimes connections", "category puzzle", "word grouping game", "daily nyt puzzle", "purple category game", "connections daily", "4x4 word game"),
         e("Minecraft", "mc", "minecraft survival", "minecraft creative", "blocks game", "mojang game", "creeper game", "ender dragon", "cozy minecraft server", "survival world", "two week minecraft phase", "bedwars"),
       ],
+      tooClever: [
+        e("Wordle", "nyt wordle", "5 letter word game", "five letter daily", "josh wardle game", "green yellow gray tiles", "daily five letter word", "nyt wordle daily", "word guessing daily", "wordle streak"),
+      ],
       schooler: [
-        e("Puffer Party", "krillion puffer party", "puffer party mode", "krillion party", "puffer mode", "krillion party mode", "fish party trivia", "multiplayer krillion", "pufferfish mode", "party trivia krillion"),
-        e("Noillirk", "krillion noillirk", "reverse krillion", "noillirk mode", "krillion backwards", "common answer mode", "reverse rarity trivia", "noillirk trivia", "plankton mode game", "backwards krillion"),
-        e("Krillocity", "krillion krillocity", "krillocity mode", "speed krillion", "timed krillion", "fast krillion", "krill city", "blitz krillion", "krillocity daily", "rapid fire krillion"),
+        e("Super Smash Bros. Ultimate", "smash bros", "ssbu", "super smash bros", "smash ultimate", "smash switch", "smash ultimate switch", "final destination no items", "nintendo fighter", "platform fighter", "smash night", "captain falcon game", "ssbu tournament"),
+        e("Songspot", "songspot trivia", "music guessing daily", "daily song game", "daily music game", "song guessing app", "album cover trivia", "spot the song", "songspot daily", "music quiz game"),
+        e("Overcooked! 2", "overcooked", "overcooked all you can eat", "coop cooking game", "yelling kitchen game", "kitchen chaos game", "team17 cooking", "burn the kitchen game", "onion kingdom", "couch coop classic", "friendship tester game"),
         e("Anything Grid", "grid trivia game", "daily grid game", "immaculate grid style", "grid game", "3x3 trivia grid", "custom grid trivia", "category intersection game", "daily anything grid", "grid quiz"),
         e("Heads Up!", "charades", "forehead guessing game", "ellen heads up", "acting guessing game", "phone on forehead", "acting charades", "tilt to pass", "party phone game", "guess the word app", "charades game"),
         e("Mahjong", "hong kong mahjong", "chinese mahjong", "mahjong tiles", "riichi mahjong", "mahjong soul", "mahjong set", "bamboo circle character", "ping hu", "pon chi kan", "four player tiles", "tabletop mahjong", "hk mahjong"),
         e("Scrabble", "crossword board game", "tile word game", "triple word score", "word board game", "seven letter rack", "z q x high score", "bingo word game", "classic spelling game", "scrabble go"),
-        e("Exploding Kittens", "ek card game", "defuse kitten cards", "oatmeal card game", "nope card", "defuse card", "see the future card", "cat card game", "party card bomb", "imploding kittens"),
-        e("Wavelength", "psychic dial game", "spectrum guessing game", "wavelength board", "hot cold spectrum", "red target wheel", "mind reading party", "team spectrum game", "cmky game", "dial party game"),
-        e("Super Mario Party Jamboree", "mario party jamboree", "jamboree switch", "smpj", "jamboree mario party", "switch 2024 party", "koopathlon", "new mario party", "mario boards switch", "showdown minigame", "jamboree"),
       ],
       rare: [
+        e("It Takes Two", "itt", "hazelight coop game", "cody and may game", "best couple coop game", "couple coop game", "goty 2021", "ea originals coop", "elephant scene game", "split screen coop", "relationship game", "dr hakim game"),
+        e("Puffer Party", "krillion puffer party", "puffer party mode", "krillion party", "puffer mode", "krillion party mode", "fish party trivia", "multiplayer krillion", "pufferfish mode", "party trivia krillion"),
+        e("Wavelength", "psychic dial game", "spectrum guessing game", "wavelength board", "hot cold spectrum", "red target wheel", "mind reading party", "team spectrum game", "cmky game", "dial party game"),
+        e("Super Mario Party Jamboree", "mario party jamboree", "jamboree switch", "smpj", "jamboree mario party", "switch 2024 party", "koopathlon", "new mario party", "mario boards switch", "showdown minigame", "jamboree"),
         e("President", "scum card game", "capitalism card game", "daifugo", "tycoon persona cards", "asshole card game", "rich man poor man", "tycoon cards", "deck shedding cards", "vice president cards", "p5r tycoon"),
-        e("Pico Park", "pico park 2", "tiny cat coop", "steam party puzzle", "key door coop", "stack cats game", "chaos platformer", "steam friendship ruin", "8 player puzzle", "cute pixel coop"),
       ],
       deepCut: [
+        e("Bokura", "two perspective game", "different perspective game", "separate pov game"),
+        e("Brotato", "bro tato", "shooting coop game"),
+        e("Noillirk", "krillion noillirk", "reverse krillion", "noillirk mode", "krillion backwards", "common answer mode", "reverse rarity trivia", "noillirk trivia", "plankton mode game", "backwards krillion"),
+        e("Krillocity", "krillion krillocity", "krillocity mode", "speed krillion", "timed krillion", "fast krillion", "krill city", "blitz krillion", "krillocity daily", "rapid fire krillion"),
+        e("Exploding Kittens", "ek card game", "defuse kitten cards", "oatmeal card game", "nope card", "defuse card", "see the future card", "cat card game", "party card bomb", "imploding kittens"),
+        e("Persona 5 Royal", "p5r", "persona 5", "p5", "phantom thieves game", "joker persona game", "royal p5", "persona 5 switch", "atlus p5r", "ren amamiya game", "shibuya rpg", "metaverse jrpg", "p5r ps5"),
+        e("Pico Park", "pico park 2", "tiny cat coop", "steam party puzzle", "key door coop", "stack cats game", "chaos platformer", "steam friendship ruin", "8 player puzzle", "cute pixel coop"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Discord Golf", "putt party", "discord putt party", "golf discord activity", "mini golf discord", "putt party discord", "discord mini golf", "voice chat golf", "powerup mini golf", "discord activity golf", "golf with friends discord"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1400,34 +1323,41 @@ export const QUESTIONS: RelationshipQuestion[] = [
     featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
     answers: {
       plankton: [
-        e("Fly By Midnight Concert", "fly by midnight live", "fbm concert", "fbm tour", "fly by midnight toronto", "fbm show", "fbm live concert", "justin slavo live", "indie pop concert", "fly by midnight show", "fbm setlist", "fbm merch table", "fbm vip"),
         e("Ado Concert", "ado wish tour", "ado hibana tour", "ado world tour", "ado live", "ado scotiabank arena", "ado world tour 2024", "ado hibana", "ado lightstick", "ado cage stage", "ado live toronto", "ado arena show", "ado silhouette"),
-        e("The Lion King Musical", "lion king", "lion king mirvish", "princess of wales lion king", "disney lion king show", "circle of life musical", "simba musical", "rafiki opening", "lion king toronto", "disney theatre show", "puppet musical", "broadway lion king", "hakuna matata live"),
-        e("Candlelight Concert", "candlelight symphony", "fever candlelight", "candlelight strings", "candlelight tribute", "candlelight toronto", "string quartet candles", "glowing candles concert", "fever live", "coldplay candlelight", "anime candlelight", "taylor candlelight", "intimate string show"),
+        e("Anime North", "anime north toronto", "toronto congress centre anime", "anime convention toronto", "an toronto", "anime con toronto", "cosplay weekend", "artist alley toronto", "nomad con", "may anime convention", "an cosplay"),
         e("Opera", "canadian opera company", "coc toronto", "four seasons centre opera", "opera show", "opera house", "opera performance", "live soprano", "classical opera", "la boheme", "carmen opera", "dress up opera", "magic flute"),
-        e("Canadian National Exhibition (CNE)", "cne", "ex toronto", "the ex", "exhibition place fair", "cne toronto", "toronto summer fair", "the ex ferris wheel", "cne rides", "cne food building", "air show cne", "late august fair", "exhibition midway"),
-        e("Water Lantern Festival", "lantern festival", "floating lanterns", "paper lantern night", "water lanterns", "glowing water lanterns", "lantern release night", "floating paper light", "sunset lantern fest", "romantic lantern event", "wish lantern night"),
+        e("Distillery District Winter Village", "distillery christmas market", "toronto christmas market", "winter village distillery", "holiday market toronto", "giant christmas tree distillery", "mulled wine market", "holiday stalls toronto", "cobblestone holiday market", "winter village lights", "november december market"),
       ],
       tooClever: [
-        e("Toronto Symphony Orchestra", "tso", "roy thomson hall symphony", "classical symphony", "orchestra concert", "classical night tso", "roy thomson hall", "symphony performance", "beethoven live", "live orchestra", "tso concert"),
+        e("Fly By Midnight Concert", "fly by midnight live", "fbm concert", "fbm tour", "fly by midnight toronto", "fbm show", "fbm live concert", "justin slavo live", "indie pop concert", "fly by midnight show", "fbm setlist", "fbm merch table", "fbm vip", "fly by midnight"),
         e("Fireworks Show", "canada day fireworks", "new years fireworks", "ashbridges bay fireworks", "harbourfront fireworks", "summer fireworks", "victoria day fireworks", "niagara fireworks", "skyline fireworks", "pyrotechnics show", "boom in the sky", "niagara fireworks", "niagara falls fireworks"),
+        e("K-Pop Concert", "kpop show", "kpop tour", "kpop world tour", "korean idol concert", "lightstick ocean", "fanchants live", "kpop arena", "soundcheck vip", "korean pop tour", "bias live", "kpop"),
       ],
       schooler: [
-        e("Distillery District Winter Village", "distillery christmas market", "toronto christmas market", "winter village distillery", "holiday market toronto", "giant christmas tree distillery", "mulled wine market", "holiday stalls toronto", "cobblestone holiday market", "winter village lights", "november december market"),
-        e("Anime North", "anime north toronto", "toronto congress centre anime", "anime convention toronto", "an toronto", "anime con toronto", "cosplay weekend", "artist alley toronto", "nomad con", "may anime convention", "an cosplay"),
+        e("Taylor Swift concert", "taylor swift", "eras tour", "eras"),
+        e("Justin Beiber concert", "justin beiber", "beiber"),
+        e("TXT Concert", "txt", "tomorrow by together", "tomorrow by together concert"),
+        e("LE SSERAFIM Concert", "le serafim", "imfearless", "le sserafim"),
+        e("The Lion King Musical", "lion king", "lion king mirvish", "princess of wales lion king", "disney lion king show", "circle of life musical", "simba musical", "rafiki opening", "lion king toronto", "disney theatre show", "puppet musical", "broadway lion king", "hakuna matata live"),
+        e("Water Lantern Festival", "lantern festival", "floating lanterns", "paper lantern night", "water lanterns", "glowing water lanterns", "lantern release night", "floating paper light", "sunset lantern fest", "romantic lantern event", "wish lantern night"),
+        e("Canadian National Exhibition", "cne", "ex toronto", "the ex", "exhibition place fair", "cne toronto", "toronto summer fair", "the ex ferris wheel", "cne rides", "cne food building", "air show cne", "late august fair", "exhibition midway"),
+        e("Candlelight Concert", "candlelight symphony", "fever candlelight", "candlelight strings", "candlelight tribute", "candlelight toronto", "string quartet candles", "glowing candles concert", "fever live", "coldplay candlelight", "anime candlelight", "taylor candlelight", "intimate string show", "candlelight"),
+        e("Toronto Symphony Orchestra", "tso", "roy thomson hall symphony", "classical symphony", "orchestra concert", "classical night tso", "roy thomson hall", "symphony performance", "beethoven live", "live orchestra", "tso concert"),
       ],
       rare: [
-        e("Coldplay Concert", "music of the spheres tour", "coldplay toronto", "wristband lights concert", "xylobands concert", "rogers stadium coldplay", "fix you singalong", "confetti stadium show", "yellow lights crowd", "coldplay live"),
-        e("NewJeans Concert", "newjeans live", "njz concert", "bunnies camp", "binky bong show", "njz live", "kpop arena show", "ditto live", "tokyo dome newjeans", "hype boy live"),
-        e("TWICE Concert", "twice world tour", "ready to be tour", "twice scotiabank", "candybong concert", "twice toronto", "kpop girl group live", "cheer up live", "fancy live tour", "jyp live"),
-        e("K-Pop Concert", "kpop show", "kpop tour", "kpop world tour", "korean idol concert", "lightstick ocean", "fanchants live", "kpop arena", "soundcheck vip", "korean pop tour", "bias live"),
+        e("ILLIT Concert", "ILLIT"),
+        e("Coldplay Concert", "music of the spheres tour", "coldplay toronto", "wristband lights concert", "xylobands concert", "rogers stadium coldplay", "fix you singalong", "confetti stadium show", "yellow lights crowd", "coldplay live", "coldplay"),
+        e("NewJeans Concert", "newjeans live", "njz concert", "bunnies camp", "binky bong show", "njz live", "kpop arena show", "ditto live", "tokyo dome newjeans", "hype boy live", "newjeans"),
+        e("TWICE Concert", "twice world tour", "ready to be tour", "twice scotiabank", "candybong concert", "twice toronto", "kpop girl group live", "cheer up live", "fancy live tour", "jyp live", "twice"),
       ],
       deepCut: [
         e("Toronto Light Festival", "light festival distillery", "winter light art", "january lights distillery", "glowing art sculptures", "cold night light walk", "free winter art fest", "distillery neon", "light installations"),
         e("Toronto Chinatown Festival", "chinatown festival", "spadina festival", "lunar new year parade", "dragon dance spadina", "summer asian fest", "lion dance street", "chinese street fair", "cultural stage show", "spadina avenue fest"),
         e("Drive-In Movie Night", "drive in theatre", "starlite drive in", "car movie night", "fm radio movie", "trunk blankets movie", "retro outdoor cinema", "popcorn in car", "double feature drivein", "5 drive in oakville"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Waterbomb", "waterbomb toronto", "waterbomb korea", "waterbomb concert", "waterbomb festival"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1437,36 +1367,41 @@ export const QUESTIONS: RelationshipQuestion[] = [
     answers: {
       plankton: [
         e("Flowers", "bouquet", "roses", "tulips", "sunflowers", "floral arrangement", "fresh flowers", "rose bouquet", "flower delivery", "peonies", "lilies", "baby breath", "flower wrap"),
-        e("Handwritten Letter", "card", "love letter", "handwritten note", "birthday card", "valentines card", "anniversary note", "open when letters", "long letter", "sweet card", "cute note", "handwritten message", "sentimental letter", "written poem"),
         e("Plushie", "stuffed animal", "plush", "stuffed toy", "teddy bear", "soft toy", "plushy", "squishmallow", "cuddle plush", "sanrio plush", "cute plush", "pillow plush", "oversized plush", "build a bear", "sumikko plush"),
         e("Mug", "tumbler", "coffee mug", "owala", "stanley cup", "water bottle", "travel mug", "thermos", "cute mug", "ceramic mug", "insulated bottle", "hydroflask", "yeti mug", "matcha cup", "glass tumbler"),
-        e("Concert Tickets", "show tickets", "event tickets", "musical tickets", "live show pass", "vip tickets", "floor tickets", "presale tickets", "surprise concert", "musical pass", "front row tickets", "arena tickets", "live show gift"),
       ],
       tooClever: [
-        e("Scrapbook", "scrapbook", "memory book", "photo book", "polaroid album", "memory binder", "handmade scrapbook", "instax album", "year in review book", "diy album", "memory journal", "printed photos book", "couple scrapbook", "photo album"),
+        e("Handwritten Letter", "card", "love letter", "handwritten note", "birthday card", "valentines card", "anniversary note", "open when letters", "long letter", "sweet card", "cute note", "handwritten message", "sentimental letter", "written poem", "custom card"),
+        e("Concert Tickets", "show tickets", "event tickets", "musical tickets", "live show pass", "vip tickets", "floor tickets", "presale tickets", "surprise concert", "musical pass", "front row tickets", "arena tickets", "live show gift"),
         e("Framed Photo", "print", "framed print", "framed picture", "photo frame", "framed memory", "canvas print", "wall frame", "desk frame", "couple portrait frame", "aesthetic frame", "polaroid frame", "multi photo frame", "framed shot"),
         e("Scented Candle", "candle", "soy candle", "diptyque candle", "yankee candle", "luxury candle", "wood wick candle", "vanilla candle", "cedar candle", "jar candle", "luxury home scent", "bath body works candle", "aesop vibe candle"),
       ],
       schooler: [
-        e("Blind Box", "figurine", "sonny angel", "smiski", "pop mart", "labubu", "blind box toy", "mofusand", "hirono", "molly figure", "skullpanda", "dimoo", "mystery figure", "gashapon"),
-        e("Claw Machine Prize", "arcade prize", "round1 plush", "won plushie", "claw game prize", "ufo catcher prize", "arcade plushie", "crane game win", "japanese arcade prize", "taito station prize", "won toy"),
-        e("Anime Figure", "merch", "anime merch", "nendoroid", "scale figure", "persona merch", "akihabara merch", "acrylic stand", "ichiban kuji", "anime keychain", "manga merch", "banpresto", "pop up parade", "funko pop"),
+        e("Fountain pen", "pen", "inked pen"),
+        e("Portable magnetic charger", "wireless power bank", "wireless charger", "portable charger", "magnetic charger", "magsafe charger", "wireless phone charger", "portable phone charger"),
+        e("Scrapbook", "scrapbook", "memory book", "photo book", "polaroid album", "memory binder", "handmade scrapbook", "instax album", "year in review book", "diy album", "memory journal", "printed photos book", "couple scrapbook", "photo album"),
         e("Video Game", "switch game", "ps5 game", "steam game", "collector edition game", "physical game copy", "digital game code", "preordered game", "deluxe edition game", "indie game gift", "psn game", "nintendo voucher"),
         e("Tote Bag", "canvas bag", "everyday bag", "shoulder bag", "work tote", "uniqlo round bag", "baggu", "structured tote", "laptop tote", "eco tote", "everyday carry bag"),
-        e("Scarf", "winter accessories", "gloves", "mittens", "earmuffs", "winter set", "cashmere scarf", "knit scarf", "beanie", "balaclava", "leather gloves", "wool mittens"),
+        e("Earmuffs", "winter accessories", "gloves", "mittens", "winter set", "cashmere scarf", "knit scarf", "beanie", "balaclava", "leather gloves", "wool mittens"),
         e("Keychain", "bag charm", "plush keychain", "matching keychain", "lanyard charm", "car keychain", "sanrio charm", "jellycat charm", "acrylic charm", "custom strap", "cute charm"),
-        e("Phone Case", "cute phone case", "casetify", "custom case", "magsafe case", "clear case", "silicon case", "magsafe wallet", "aesthetic case", "protective case", "charm case"),
-        e("Custom Playlist", "mixtape", "spotify playlist", "curated songs", "burned cd", "made a playlist", "couple playlist", "song collection", "shared spotify link", "themed playlist", "love songs mix"),
       ],
       rare: [
+        e("Blind Box", "figurine", "sonny angel", "smiski", "pop mart", "labubu", "blind box toy", "mofusand", "hirono", "molly figure", "skullpanda", "dimoo", "mystery figure", "gashapon"),
+        e("Dancing flower", "flower portrait", "talking flower", "flower with my picture", "flower of me", "dancing and talking flower", "talking and dancing flower", "creepy flower"),
+        e("Custom Playlist", "mixtape", "spotify playlist", "curated songs", "burned cd", "made a playlist", "couple playlist", "song collection", "shared spotify link", "themed playlist", "love songs mix"),
+        e("Phone Case", "cute phone case", "casetify", "custom case", "magsafe case", "clear case", "silicon case", "magsafe wallet", "aesthetic case", "protective case", "charm case"),
+        e("Anime Figure", "merch", "anime merch", "nendoroid", "scale figure", "persona merch", "akihabara merch", "acrylic stand", "ichiban kuji", "anime keychain", "manga merch", "banpresto", "pop up parade", "funko pop"),
         e("Matching Couple Outfits", "matching hoodies", "couple shirts", "matching pjs", "his and hers", "couple sweatshirts", "coordinated outfits", "matching jackets", "matching socks", "twin outfits", "his hers pjs"),
-        e("Spa Voucher", "massage voucher", "spa day", "couples massage", "facial voucher", "relaxation gift", "head spa", "manicure gift", "pedicure voucher", "wellness pass", "thermea spa", "sauna pass"),
-      ],
-      deepCut: [
-        e("Custom Website", "custom app", "custom game", "beebillion game", "coded gift", "personal website", "handmade trivia game", "custom puzzle", "homemade app", "birthday website", "anniversary quiz", "coded love note", "personal web app"),
         e("Notebook", "cute stationery", "stationery", "journal", "fountain pen", "stickers", "washi tape", "hobonichi", "muji pens", "mildliners", "memo pad", "planner book", "sticker pack", "pencil case"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      deepCut: [
+        e("Spa Voucher", "massage voucher", "spa day", "couples massage", "facial voucher", "relaxation gift", "head spa", "manicure gift", "pedicure voucher", "wellness pass", "thermea spa", "sauna pass"),
+        e("Claw Machine Prize", "claw machine capybara", "capybara stuffed animal", "capybara stuffie", "stuffed capybara", "arcade prize", "round1 plush", "won plushie", "claw game prize", "ufo catcher prize", "arcade plushie", "crane game win", "japanese arcade prize", "taito station prize", "won toy"),
+        e("Custom Website", "custom app", "custom game", "beebillion game", "coded gift", "personal website", "handmade trivia game", "custom puzzle", "homemade app", "birthday website", "anniversary quiz", "coded love note", "personal web app", "beeb wrapped", "beeb escape room", "escape room"),
+      ],
+      beebillion: [
+        e("Tarot cards", "cardcaptor sakura cards", "cardcaptor sakura tarot cards", "cardcaptor sakura tarot", "sakura tarot", "sakura tarot cards"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1489,18 +1424,20 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Vancouver", "vancouver bc", "stanley park", "granville island", "bc coast", "british columbia", "capilano bridge", "gastown", "lynn canyon", "english bay", "west coast canada", "deep cove"),
       ],
       schooler: [
+        e("Japan", "land of the rising sun", "nipon", "nippon"),
+        e("South Korea", "sk", "hangook", "hanguk"),
         e("Finland", "lapland", "rovaniemi", "helsinki", "glass igloo", "santa claus village", "arctic circle", "husky sledding", "reindeer ride", "inari", "turku", "finnish sauna"),
-        e("Sweden", "stockholm", "kiruna", "ice hotel sweden", "gothenburg", "abisko", "gamla stan", "swedish fika", "gotland", "nordic summer", "aurora sweden", "malmo"),
-        e("Denmark", "copenhagen", "nyhavn", "tivoli gardens", "danish design", "little mermaid", "aarhus", "skagen", "lego house", "danish pastries", "kronborg"),
-        e("Germany", "munich", "berlin", "neuschwanstein castle", "bavaria", "black forest", "rothenburg", "hamburg", "cologne", "oktoberfest", "romantic road", "dresden"),
-        e("Hungary", "budapest", "thermal baths budapest", "danube river", "parliament budapest", "szechenyi baths", "ruin bars", "buda castle", "fishermans bastion", "tokaj", "central europe"),
         e("Poland", "krakow", "warsaw", "gdansk", "zakopane", "wieliczka", "auschwitz memorial", "wroclaw", "poznan", "tatra mountains", "pierogi tour", "baltic coast"),
         e("Turkey", "cappadocia", "istanbul", "hot air balloons turkey", "pamukkale", "turkiye", "fairy chimneys", "hagia sophia", "bosphorus", "ephesus", "antalya", "grand bazaar"),
         e("Brazil", "rio de janeiro", "iguazu falls", "christ the redeemer", "florianopolis", "sugarloaf mountain", "copacabana", "amazon rainforest", "salvador", "lencois maranhenses", "paraty"),
         e("Montreal", "old montreal", "mount royal", "montreal food trip", "quebec weekend", "old port montreal", "poutine trip", "biodome", "bagels mile end", "notre dame basilica", "jazz fest mtl"),
         e("Quebec City", "old quebec", "chateau frontenac", "petit champlain", "winter carnival quebec", "montmorency falls", "old town europe vibe", "french canada", "plains of abraham", "saint lawrence", "winter quebec"),
+        e("Germany", "munich", "berlin", "neuschwanstein castle", "bavaria", "black forest", "rothenburg", "hamburg", "cologne", "oktoberfest", "romantic road", "dresden"),
       ],
       rare: [
+        e("Sweden", "stockholm", "kiruna", "ice hotel sweden", "gothenburg", "abisko", "gamla stan", "swedish fika", "gotland", "nordic summer", "aurora sweden", "malmo"),
+        e("Denmark", "copenhagen", "nyhavn", "tivoli gardens", "danish design", "little mermaid", "aarhus", "skagen", "lego house", "danish pastries", "kronborg"),
+        e("Hungary", "budapest", "thermal baths budapest", "danube river", "parliament budapest", "szechenyi baths", "ruin bars", "buda castle", "fishermans bastion", "tokaj", "central europe"),
         e("Alaska", "alaska cruise", "glacier bay", "denali", "anchorage", "juneau", "mendenhall glacier", "northern lights alaska", "inside passage", "skagway train", "whale watching", "kenai fjords"),
         e("Big Sur", "california coast", "highway 1", "pacific coast highway", "carmel", "yosemite", "mcway falls", "monterey", "santa barbara", "bixby bridge", "redwoods", "sequoia"),
         e("San Francisco", "sf", "golden gate bridge", "bay area", "alcatraz", "lombard street", "fishermans wharf", "painted ladies", "cable cars", "napa valley", "muir woods"),
@@ -1508,6 +1445,7 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Chicago", "windy city", "millennium park", "the bean", "deep dish trip", "architecture boat tour", "navy pier", "art institute", "michigan ave", "riverwalk", "cloud gate"),
       ],
       deepCut: [
+        e("Switzerland", "switz"),
         e("Jeju Island", "jeju", "hallasan", "seogwipo", "korean island escape", "udo island", "seongsan ilchulbong", "tangerine cafes", "lava tubes", "black pork bbq", "jeju coastal drive"),
         e("Madagascar", "avenue of the baobabs", "lemur island", "nosy be", "chameleon forest", "isalo national park", "red island", "tsingy", "sainte marie", "rare wildlife"),
         e("Prince Edward Island", "pei", "charlottetown", "cavendish beach", "green gables", "red sand beaches", "lobster roll trip", "confederation bridge", "atlantic canada", "anne of green gables", "maritimes road trip"),
@@ -1521,19 +1459,18 @@ export const QUESTIONS: RelationshipQuestion[] = [
     featuredBestAnswer: '', // TODO: Assign One in a Beebillion featuredBestAnswer
     answers: {
       plankton: [
-        e("Beeb", "beebs", "beeby", "my beeb", "lil beeb", "beebster", "beebie", "big beeb", "bebe", "bb", "beb"),
+        e("Beeb", "beebs", "beeby", "beebie", "my beeb", "lil beeb", "beebster", "beebie", "big beeb", "bebe", "bb", "beb", "xiao beeb", "little beeb", "bingus beeb"),
         e("Babe", "babes", "bae", "my babe", "babe face", "bae bae", "main squeeze", "sweet babe", "babe alert"),
       ],
       tooClever: [
         e("Pookie", "pookie bear", "pooks", "my pookie", "pookums", "lil pookie", "pookie wookie", "pooky"),
         e("Angel", "my angel", "angel face", "lil angel", "guardian angel", "heaven sent", "angel cakes", "sweet angel", "halo head"),
-        e("Sunshine", "sunny", "my sunshine", "sunbeam", "ray of sunshine", "sunny bun", "morning sun", "lil sunshine", "bright eyes"),
-        e("Princess", "my princess", "prin", "royal highness", "your highness", "little princess", "fairy princess", "sleeping beauty", "royal bride"),
       ],
       schooler: [
         e("Kitten", "kitty", "kitty cat", "cat", "kitten caboodle", "lil kitty", "purr baby", "mew mew", "neko"),
+        e("Princess", "my princess", "prin", "royal highness", "your highness", "little princess", "fairy princess", "sleeping beauty", "royal bride"),
+        e("Sunshine", "sunny", "my sunshine", "sunbeam", "ray of sunshine", "sunny bun", "morning sun", "lil sunshine", "bright eyes"),
         e("Puppy", "pup", "pupper", "puppy dog", "doggo", "lil pup", "good boy", "good girl", "puppy eyes"),
-        e("Jagiya", "jagi", "jagiyah", "yeobo", "yeoboya", "aegi", "aegiya", "sarang", "korean babe", "babe in korean"),
       ],
       rare: [
         e("Sleepyhead", "sleepy", "snoozer", "napper", "sleepy bear", "lazy bones", "hibernator", "eepy", "sleepy eyes"),
@@ -1541,9 +1478,14 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Soulmate", "twin soul", "twin flame", "other half", "better half", "ride or die", "my person", "forever person", "endgame"),
       ],
       deepCut: [
+        e("Eeb", "eb", "eebie", "eeb jeeb", "eebster"),
+        e("Babeeba", "babeebus", "beeba jeeba"),
         e("Cinnamon Roll", "cinna", "cinnamoroll", "cinny", "too pure", "sweet roll", "honey roll", "swirl", "baked roll"),
+        e("Pook dook", "pookie dookie", "dook", "pooky dooky", "dookie"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Jagiya", "jagi", "jagiyah", "yeobo", "yeoboya", "aegi", "aegiya", "sarang", "korean babe", "babe in korean"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1555,35 +1497,36 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Christmas", "xmas", "christmas day", "noel", "yule", "yuletide", "santa day", "dec 25", "december 25", "crimbo"),
         e("Valentine's Day", "valentines", "vday", "love day", "st valentines", "feb 14", "february 14", "day of love", "cupids day"),
         e("New Year's Eve", "nye", "sylvester", "dec 31", "december 31", "countdown night", "ball drop", "midnight kiss", "old years night"),
-        e("Your Birthday", "partners birthday", "bday", "their birthday", "her birthday", "his birthday", "born day", "cake day", "your bday"),
-        e("My Birthday", "own birthday", "my bday", "me day", "my cake day", "my born day", "my special day", "getting older", "turning older"),
-        e("Our Anniversary", "dating anniversary", "yearly anniversary", "anniv", "one year", "two year", "three year", "together anniversary", "relationship anniversary"),
         e("Halloween", "spooky season", "all hallows eve", "oct 31", "october 31", "trick or treat", "costume party", "fright night", "hallows"),
         e("Thanksgiving", "turkey day", "canadian thanksgiving", "american thanksgiving", "thanksgiving dinner", "autumn feast", "october feast", "harvest dinner", "gobble day"),
         e("New Year's Day", "new years", "nyd", "jan 1", "january 1", "first of the year", "fresh start day", "year opener"),
       ],
       tooClever: [
-        e("Christmas Eve", "xmas eve", "dec 24", "december 24", "night before christmas", "silent night", "eve of christmas", "holiday eve", "festive eve"),
-        e("Six Month Anniversary", "half anniversary", "half year", "six months", "half year mark", "6 month", "180 days", "half a year", "mid year anniv"),
-        e("One Month Anniversary", "first month", "monthiversary", "1 month", "one month", "monthly anniversary", "30 days", "first month mark", "mini anniversary"),
-        e("Lunar New Year", "chinese new year", "cny", "spring festival", "tet", "seollal", "year of the dragon", "red envelope day", "lny"),
-        e("Canada Day", "july 1", "july first", "canada birthday", "fireworks day", "canadian independence", "maple leaf day", "july 1st", "dominion day"),
         e("Boxing Day", "dec 26", "december 26", "shopping day", "after christmas", "boxing week", "post xmas sales", "st stephens day", "deal day"),
-        e("Mother's Day", "mom appreciation", "moms day", "mum day", "second sunday of may", "mama day", "thanks mom", "mothers weekend", "moms sunday"),
-        e("Father's Day", "dad appreciation", "dads day", "papa day", "third sunday of june", "pops day", "thanks dad", "fathers weekend", "dads sunday"),
       ],
       schooler: [
+        e("Christmas Eve", "xmas eve", "dec 24", "december 24", "night before christmas", "silent night", "eve of christmas", "holiday eve", "festive eve"),
+        e("One Month Anniversary", "first month", "monthiversary", "1 month", "one month", "monthly anniversary", "30 days", "first month mark", "mini anniversary"),
+        e("Your Birthday", "partners birthday", "bday", "their birthday", "her birthday", "his birthday", "born day", "cake day", "your bday"),
+        e("My Birthday", "own birthday", "my bday", "me day", "my cake day", "my born day", "my special day", "getting older", "turning older"),
+        e("Our Anniversary", "dating anniversary", "yearly anniversary", "anniv", "one year", "two year", "three year", "together anniversary", "relationship anniversary"),
         e("Victoria Day", "may 24", "may two four", "two four", "long weekend may", "may long", "victoria long", "queen victoria day", "fireworks long weekend"),
         e("Labour Day", "labor day", "september long", "end of summer", "back to school weekend", "workers day", "labour weekend", "labor weekend", "first monday sept"),
         e("Family Day", "february long", "winter long weekend", "ontario family day", "third monday feb", "mid february holiday", "presidents day", "family weekend", "family holiday"),
-        e("Graduation", "grad day", "convocation", "cap and gown", "utsc grad", "diploma day", "degree day", "commencement", "grad ceremony"),
       ],
       rare: [
-        e("100-Day Anniversary", "hundred days", "100 days", "centennial days", "baekil", "korean 100 days", "triple digits", "one hundred days", "day 100"),
+        e("Canada Day", "july 1", "july first", "canada birthday", "fireworks day", "canadian independence", "maple leaf day", "july 1st", "dominion day"),
+        e("Lunar New Year", "chinese new year", "cny", "spring festival", "tet", "seollal", "year of the dragon", "red envelope day", "lny"),
+        e("Mother's Day", "mom appreciation", "moms day", "mum day", "second sunday of may", "mama day", "thanks mom", "mothers weekend", "moms sunday"),
+        e("Father's Day", "dad appreciation", "dads day", "papa day", "third sunday of june", "pops day", "thanks dad", "fathers weekend", "dads sunday"),
       ],
       deepCut: [
+        e("Six Month Anniversary", "half anniversary", "half year", "six months", "half year mark", "6 month", "180 days", "half a year", "mid year anniv"),
+        e("Graduation", "grad day", "convocation", "cap and gown", "utsc grad", "diploma day", "degree day", "commencement", "grad ceremony"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("100-Day Anniversary", "hundred days", "100 days", "centennial days", "baekil", "korean 100 days", "triple digits", "one hundred days", "day 100", "hundred day anniversary", "100 day anniversary"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1604,38 +1547,40 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Ears", "earlobes", "lobes", "auricles", "listeners", "little ears", "cute ears", "ear rims", "elf tips"),
       ],
       tooClever: [
-        e("Laugh", "giggle", "chuckle", "cackle", "belly laugh", "snicker", "laugh lines", "sound of joy", "snort laugh"),
         e("Eyelashes", "lashes", "lash line", "butterfly lashes", "long lashes", "curled lashes", "flutterers", "blinkers", "lash fringe"),
         e("Neck", "nape", "throat", "collar line", "neck crook", "kiss spot", "scruff", "back of neck", "neck curve"),
         e("Collarbone", "clavicle", "clavicles", "beauty bone", "collar ridge", "shoulder bone", "neck bone", "swan bone", "hollow bone"),
         e("Eyebrows", "brows", "brow arch", "brow line", "eyebrow arch", "expressive brows", "thick brows", "brow ridge", "face caterpillars"),
         e("Teeth", "pearly whites", "chompers", "smile teeth", "front teeth", "canines", "fangs", "cute teeth", "bunny teeth"),
-        e("Forehead", "fivehead", "kiss target", "forehead space", "smooth brow", "head top", "frontal", "big brain zone", "smooch ledge"),
       ],
       schooler: [
+        e("Forehead", "fivehead", "kiss target", "forehead space", "smooth brow", "head top", "frontal", "big brain zone", "smooch ledge"),
+        e("Laugh", "giggle", "chuckle", "cackle", "belly laugh", "snicker", "laugh lines", "sound of joy", "snort laugh"),
         e("Voice", "tone", "vocal cords", "deep voice", "soft voice", "sweet voice", "sleepy voice", "talking voice", "morning voice"),
         e("Chin", "chinny", "jaw tip", "cute chin", "cleft chin", "pointed chin", "under face", "chin dimple", "double chin"),
         e("Jawline", "jaw", "mandible", "sharp jaw", "side profile", "jaw bone", "chiseled jaw", "face angle", "profile line"),
         e("Back", "spine", "upper back", "lower back", "back muscles", "lats", "broad back", "hugging target", "lumbar"),
         e("Tummy", "belly", "stomach", "midsection", "soft tummy", "breadbasket", "food baby", "abs", "core"),
         e("Legs", "quads", "hamstrings", "thighs", "long legs", "strong legs", "walking sticks", "lap pillow", "gams"),
-        e("Feet", "tootsies", "soles", "foot arches", "tiny feet", "cold feet", "little feet", "footies", "heels"),
         e("Skin", "complexion", "soft skin", "warm skin", "smooth skin", "glow", "epidermis", "touch", "radiance"),
       ],
       rare: [
         e("Heart", "heartbeat", "pulse", "ticker", "heart sound", "chest beat", "ba dump", "lub dub", "pumping heart"),
         e("Chest", "sternum", "ribcage", "pecs", "pillow chest", "warm chest", "front torso", "heart home", "snuggle spot", "boobs"),
-        e("Bangs", "fringe", "curtain bangs", "wispy bangs", "front hair", "forehead hair", "side swoop", "swoopy bangs", "micro bangs"),
         e("Eyelids", "lids", "monolid", "double eyelid", "sleepy lids", "eye folds", "lid crease", "hooded eyes", "upper lids"),
-        e("Moles", "beauty spot", "birthmark", "signature dot", "little mole", "cheek mole", "eye mole", "cute mark", "skin mark"),
         e("Fingernails", "nails", "nail beds", "manicure", "cute nails", "painted nails", "shiny nails", "cuticles", "tiny shells"),
-        e("Toes", "piggy toes", "little piggies", "pinky toe", "big toe", "toe beans", "tiny digits", "foot digits", "wiggling toes"),
-        e("Scent", "smell", "natural scent", "warm smell", "pheromones", "neck smell", "hair smell", "comfort scent", "signature aroma"),
       ],
       deepCut: [
+        e("Puh", "kitty cat"),
+        e("Moles", "beauty spot", "birthmark", "signature dot", "little mole", "cheek mole", "eye mole", "cute mark", "skin mark"),
+        e("Scent", "smell", "natural scent", "warm smell", "pheromones", "neck smell", "hair smell", "comfort scent", "signature aroma"),
+        e("Toes", "piggy toes", "little piggies", "pinky toe", "big toe", "toe beans", "tiny digits", "foot digits", "wiggling toes"),
+        e("Feet", "tootsies", "soles", "foot arches", "tiny feet", "cold feet", "little feet", "footies", "heels"),
         e("Aegyo Sal", "eye bags", "cute eye puffs", "under eye smile", "smiling eyes", "korean eye puff", "eye pillows", "puffy under eye", "lower eye curve"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Bangs", "fringe", "curtain bangs", "wispy bangs", "front hair", "forehead hair", "side swoop", "swoopy bangs", "micro bangs"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1670,18 +1615,17 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Putting Away Groceries", "unpacking bags", "stocking pantry", "putting cold away", "washing produce", "berry prep", "shelving cans", "organizing pantry", "fridge stocking"),
         e("Decluttering", "tidying up", "picking up clutter", "straightening up", "putting things back", "surface clearing", "desk tidy", "living room reset", "five minute tidy"),
         e("Scrubbing Shower", "shower tiles", "grout scrub", "tub cleaning", "soap scum", "squeegee", "shower glass", "mildew spray", "shower curtain wash"),
-        e("Car Maintenance", "washing car", "car wash", "oil change", "gas refill", "pumping gas", "vacuuming car", "tire pressure", "snow scraping"),
-        e("Shoveling Snow", "snow clearing", "salting driveway", "deicing", "clearing walkway", "snow blower", "scraping steps", "winter shovel", "ice melt"),
         e("Mowing Lawn", "cutting grass", "lawn care", "yard work", "weed pulling", "raking leaves", "trimming hedges", "edging lawn", "leaf blower"),
-        e("Killing Bugs", "spider patrol", "bug catcher", "swatting flies", "moth rescue", "centipede duty", "fruit fly trap", "spider eviction", "cup and paper"),
       ],
       rare: [
+        e("Shoveling Snow", "snow clearing", "salting driveway", "deicing", "clearing walkway", "snow blower", "scraping steps", "winter shovel", "ice melt"),
         e("Cleaning Lint Trap", "dryer lint", "emptying lint", "dryer screen", "dryer vent", "lint fuzz", "fire hazard check", "running dryer", "dryer sheet", "cleaning dust", "dryer dust"),
         e("Replacing Toilet Paper", "restocking tp", "new roll", "tissue refill", "paper towels", "soap refill", "hand soap", "refilling dispensers", "restocking bathroom"),
         e("Sanitizing Handles", "doorknobs", "light switches", "disinfecting remotes", "cleaning keyboard", "phone wipe", "high touch wipe", "wiping mouse", "desk sanitize"),
         e("Tech Support", "fixing wifi", "rebooting router", "updating laptops", "backup files", "cabling", "fixing printer", "it help", "troubleshooting"),
       ],
       deepCut: [
+        e("Car Maintenance", "washing car", "car wash", "oil change", "gas refill", "pumping gas", "vacuuming car", "tire pressure", "snow scraping"),
         e("Restocking Pantry Jars", "decanting", "refilling olive oil", "labeling spices", "spice rack sort", "flour canisters", "rice bin refill", "tea drawer", "coffee bean jar", "restocking pantry"),
         e("Washing Trash Cans", "hosing bin", "deodorizing bin", "wiping lid", "scrubbing compost bin", "double bagging bin", "spraying bin", "baking soda bin", "garbage pail wash"),
         e("Checking Expiry Dates", "medicine cabinet", "spice expiry", "sunscreen expiry", "pantry audit", "condiment check", "sauce purge", "old tea toss", "vitamin sort"),
@@ -1689,7 +1633,9 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Chopping Produce", "washing berries", "peeling garlic", "dicing onions", "chopping veggies", "marinating meat", "defrosting chicken", "sous vide prep", "cutting herbs"),
         e("Setting the Table", "putting out napkins", "grabbing chopsticks", "filling water glasses", "pouring wine", "lighting candles", "clearing table", "bringing sauces", "serving plates"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Killing Bugs", "spider patrol", "bug catcher", "swatting flies", "moth rescue", "centipede duty", "fruit fly trap", "spider eviction", "cup and paper"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1704,7 +1650,6 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Doomscrolling", "tiktok", "reels", "instagram reels", "youtube shorts", "phone scrolling", "scrolling tiktok", "scrolling rabbit hole", "screen addiction"),
         e("Homework", "assignments", "problem sets", "lab report", "essay writing", "due at midnight", "quercus deadline", "project submission", "all nighter paper"),
         e("Watching Anime", "anime binge", "one more episode", "new episode drop", "bingeing anime", "crunchyroll", "subbed anime", "late night anime", "manga adaptation"),
-        e("Reading", "one more chapter", "webtoon", "manga", "novel", "kindle", "book binge", "manhwa", "light novel"),
         e("Napping", "took a nap", "afternoon nap", "post class nap", "accidental nap", "power nap", "long nap", "nap ruined schedule", "passed out early"),
       ],
       tooClever: [
@@ -1716,7 +1661,6 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Showering Late", "hair drying", "long shower", "skincare routine", "blow drying", "late bath", "wet hair", "night shower", "washing hair"),
         e("Wine", "alcohol", "drunk sleep", "hangover", "tipsy nap", "glass of wine", "nightcap", "party crash", "passed out drunk", "wine sleepy"),
         e("Morning Routine Prep", "waking up for commute", "packing bags", "showering early", "making lunch early", "hair styling", "makeup early", "early transit", "ttc morning"),
-        e("Nightmare", "bad dream", "night terror", "sleep paralysis", "vivid dream", "scary dream", "woke up crying", "weird dream", "jolted awake", "dream recovery"),
       ],
       rare: [
         e("Group Project", "slack messages", "team call", "slacking teammates", "carrying group", "google doc panic", "slide deck edit", "presentation prep", "zoom sync"),
@@ -1724,9 +1668,12 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Waiting for Laundry", "dryer cycle", "washer beep", "condo laundry", "last load", "waiting for dry", "forgotten wet clothes", "folding hot sheets", "coin laundry"),
       ],
       deepCut: [
+        e("Nightmare", "bad dream", "night terror", "sleep paralysis", "vivid dream", "scary dream", "woke up crying", "weird dream", "jolted awake", "dream recovery"),
         e("3am Deep Talk", "existential chat", "late night philosophy", "spiral conversation", "wikipedia dive", "researching random", "google rabbit hole", "curiosity spiral", "history dive"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Reading", "one more chapter", "webtoon", "manga", "novel", "kindle", "book binge", "manhwa", "light novel"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1770,7 +1717,6 @@ export const QUESTIONS: RelationshipQuestion[] = [
       rare: [
         e("Late Harvest Wine", "late harvest", "vendanges tardives", "botrytis", "noble rot", "sweet riesling harvest", "golden dessert", "autumn harvest wine", "sticky wine"),
         e("Sauternes", "chateau d yquem", "yquem", "barsac", "bordeaux dessert", "honey wine bordeaux", "semillon sweet", "french dessert wine", "golden sauternes"),
-        e("Tokaji", "tokay", "aszu", "hungarian dessert", "furmint", "puttonyos", "royal wine", "wine of kings", "eszencia", "tokaji aszu"),
         e("Beaujolais", "gamay", "beaujolais nouveau", "morgon", "fleurie", "moulin a vent", "cru beaujolais", "brouilly", "banana red"),
         e("Grüner Veltliner", "gruner", "gv", "gruvee", "austrian white", "wachau", "kamptal", "white pepper white", "kremstal"),
         e("Albariño", "alvarinho", "rias baixas", "galician white", "seafood white", "saline white", "minho white", "salty white"),
@@ -1780,7 +1726,9 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Bordeaux Blend", "meritage", "left bank", "pauillac", "margaux", "saint julien", "pessac leognan", "medoc", "claret"),
         e("Niagara Sparkling", "trius brut", "hinterland", "13th street", "henry of pelham", "cuvee catharine", "ontario sparkling", "bench bubbly", "pelee island fizz"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Tokaji", "tokay", "aszu", "hungarian dessert", "furmint", "puttonyos", "royal wine", "wine of kings", "eszencia", "tokaji aszu"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
   {
@@ -1796,34 +1744,35 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Matcha", "green tea", "uji matcha", "japanese green tea", "ceremonial matcha", "matcha latte", "kyoto green", "matcha cream", "earthy green"),
         e("Mango", "alphonso mango", "mango sorbet", "ripe mango", "tropical mango", "yellow mango", "mango cream", "summer mango", "champagne mango"),
         e("Chocolate Chip", "stracciatella", "vanilla chip", "choc chip", "choco flecks", "fudge flakes", "italian chip", "milk chip", "crisp chip"),
-        e("Neapolitan", "three stripe", "harlequin", "tri color", "choco van strawb", "trio tub", "classic trio", "striped tub", "italian trio"),
       ],
       tooClever: [
         e("Pistachio", "bronte pistachio", "sicilian pistachio", "roasted pistachio", "green nut", "pistachio gelato", "nutty green", "salted pistachio", "almond pistachio"),
-        e("Black Sesame", "kurogoma", "goma", "charcoal sesame", "roasted sesame", "grey scoop", "toasted sesame", "sesame swirl", "black seed"),
-        e("Ube", "purple yam", "halaya", "filipino purple", "ube macapuno", "violet yam", "ube swirl", "yam gelato", "purple scoop"),
         e("Coffee", "espresso", "java", "mocha", "cold brew", "cappuccino", "latte", "cafe au lait", "roasted bean"),
         e("Butter Pecan", "toasted pecan", "maple pecan", "southern nut", "buttered nut", "pecan praline", "brown butter pecan", "caramel pecan", "pecan swirl"),
-        e("Strawberry Cheesecake", "ny cheesecake", "graham swirl", "berry cheesecake", "cream cheese berry", "cheesecake chunks", "crust crumble", "tangy berry cream", "cheesecake bite"),
       ],
       schooler: [
         e("Taro", "purple root", "taro milk", "boba taro", "sweet taro", "taro paste", "dasheen", "creamy taro", "pacific taro"),
         e("Bingsu", "milk", "bingsu milk", "hokkaido milk", "sweet milk", "condensed milk", "patbingsu", "korean milk", "snow milk", "fior di latte", "pure milk"),
-        e("Lemon Sorbet", "limone", "citrus sorbet", "tart lemon", "italian lemon", "amalfi lemon", "zesty lemon", "lemon ice", "sicilian lemon"),
         e("Peach", "white peach", "fuzzy peach", "georgia peach", "peaches and cream", "summer peach", "yellow peach", "stone fruit", "bellini scoop"),
         e("S'mores", "graham marshmallow", "campfire", "toasted marshmallow", "graham cracker", "firepit", "marshmallow fudge", "hershey camp", "smoke mallow"),
-        e("Red Bean", "azuki", "anko", "ogura", "sweet bean", "japanese bean", "hongdou", "taiyaki filling", "red bean paste"),
-        e("Yuzu", "japanese citrus", "yuzu sorbet", "yuzu honey", "sour citrus", "bright yuzu", "kochi yuzu", "tangy yuzu", "yuzu peel"),
+        e("Strawberry Cheesecake", "ny cheesecake", "graham swirl", "berry cheesecake", "cream cheese berry", "cheesecake chunks", "crust crumble", "tangy berry cream", "cheesecake bite"),
         e("Thai Tea", "cha yen", "thai milk tea", "orange tea", "spiced orange", "boba tea scoop", "star anise tea", "condensed tea", "thai iced tea"),
         e("Earl Grey", "bergamot", "london fog", "black tea lavender", "tea cream", "british tea", "citrus tea", "lady grey", "afternoon tea"),
       ],
       rare: [
+        e("Neapolitan", "three stripe", "harlequin", "tri color", "choco van strawb", "trio tub", "classic trio", "striped tub", "italian trio"),
+        e("Red Bean", "azuki", "anko", "ogura", "sweet bean", "japanese bean", "hongdou", "taiyaki filling", "red bean paste"),
         e("White Chocolate Raspberry", "white choc rasp", "berry truffle", "ivory berry", "raspberry ripple white", "tuxedo berry", "velvet berry", "swirled berry", "haagen berry"),
+        e("Lemon Sorbet", "limone", "citrus sorbet", "tart lemon", "italian lemon", "amalfi lemon", "zesty lemon", "lemon ice", "sicilian lemon"),
       ],
       deepCut: [
+        e("Black Sesame", "kurogoma", "goma", "charcoal sesame", "roasted sesame", "grey scoop", "toasted sesame", "sesame swirl", "black seed"),
+        e("Ube", "purple yam", "halaya", "filipino purple", "ube macapuno", "violet yam", "ube swirl", "yam gelato", "purple scoop"),
         e("Melona", "korean melon", "green melon", "honeydew bar", "binggrae", "cantaloupe", "rockmelon", "creamy melon", "summer melon"),
       ],
-      beebillion: [], // TODO: Assign One in a Beebillion answer(s)
+      beebillion: [
+        e("Yuzu", "japanese citrus", "yuzu sorbet", "yuzu honey", "sour citrus", "bright yuzu", "kochi yuzu", "tangy yuzu", "yuzu peel"),
+      ], // TODO: Assign One in a Beebillion answer(s)
     },
   },
 ];
