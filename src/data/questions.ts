@@ -1705,6 +1705,7 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Sake", "nihonshu", "junmai", "daiginjo", "ginjo", "rice wine", "japanese rice wine", "nigori", "honjozo"),
       ],
       schooler: [
+        e("Sauvignon Blanc", "new zealand white", "new zealand white wine", "sauv blanc"),
         e("Gewürztraminer", "gewurz", "traminer", "lychee white", "aromatic white", "spicy white", "alsace gewurz", "floral white"),
         e("Riesling", "dry riesling", "kabinett", "spatlese", "mosel riesling", "alsace riesling", "finger lakes riesling", "niagara riesling", "trocken"),
         e("Cava", "spanish sparkling", "freixenet", "codorniu", "macabeo", "xarello", "parellada", "corpinnat", "penedes bubbles"),
@@ -1716,13 +1717,13 @@ export const QUESTIONS: RelationshipQuestion[] = [
       rare: [
         e("Vidal", "vidal blanc", "hybrid grape", "niagara vidal", "canadian white", "crisp vidal", "late harvest vidal", "ontario white", "french hybrid"),
         e("Late Harvest Wine", "late harvest", "vendanges tardives", "botrytis", "noble rot", "sweet riesling harvest", "golden dessert", "autumn harvest wine", "sticky wine"),
-        e("Sauternes", "chateau d yquem", "yquem", "barsac", "bordeaux dessert", "honey wine bordeaux", "semillon sweet", "french dessert wine", "golden sauternes"),
         e("Beaujolais", "gamay", "beaujolais nouveau", "morgon", "fleurie", "moulin a vent", "cru beaujolais", "brouilly", "banana red"),
-        e("Grüner Veltliner", "gruner", "gv", "gruvee", "austrian white", "wachau", "kamptal", "white pepper white", "kremstal"),
         e("Albariño", "alvarinho", "rias baixas", "galician white", "seafood white", "saline white", "minho white", "salty white"),
         e("Chenin Blanc", "chenin", "vouvray", "savennieres", "steen", "south african white", "loire white", "quincy chenin", "honeysuckle white"),
       ],
       deepCut: [
+        e("Grüner Veltliner", "gruner", "gv", "gruvee", "austrian white", "wachau", "kamptal", "white pepper white", "kremstal"),
+        e("Sauternes", "chateau d yquem", "yquem", "barsac", "bordeaux dessert", "honey wine bordeaux", "semillon sweet", "french dessert wine", "golden sauternes"),
         e("Bordeaux Blend", "meritage", "left bank", "pauillac", "margaux", "saint julien", "pessac leognan", "medoc", "claret"),
         e("Niagara Sparkling", "trius brut", "hinterland", "13th street", "henry of pelham", "cuvee catharine", "ontario sparkling", "bench bubbly", "pelee island fizz"),
       ],
@@ -1756,16 +1757,16 @@ export const QUESTIONS: RelationshipQuestion[] = [
         e("Peach", "white peach", "fuzzy peach", "georgia peach", "peaches and cream", "summer peach", "yellow peach", "stone fruit", "bellini scoop"),
         e("S'mores", "graham marshmallow", "campfire", "toasted marshmallow", "graham cracker", "firepit", "marshmallow fudge", "hershey camp", "smoke mallow"),
         e("Strawberry Cheesecake", "ny cheesecake", "graham swirl", "berry cheesecake", "cream cheese berry", "cheesecake chunks", "crust crumble", "tangy berry cream", "cheesecake bite"),
-        e("Thai Tea", "cha yen", "thai milk tea", "orange tea", "spiced orange", "boba tea scoop", "star anise tea", "condensed tea", "thai iced tea"),
-        e("Earl Grey", "bergamot", "london fog", "black tea lavender", "tea cream", "british tea", "citrus tea", "lady grey", "afternoon tea"),
       ],
       rare: [
+        e("Thai Tea", "cha yen", "thai milk tea", "orange tea", "spiced orange", "boba tea scoop", "star anise tea", "condensed tea", "thai iced tea"),
         e("Neapolitan", "three stripe", "harlequin", "tri color", "choco van strawb", "trio tub", "classic trio", "striped tub", "italian trio"),
         e("Red Bean", "azuki", "anko", "ogura", "sweet bean", "japanese bean", "hongdou", "taiyaki filling", "red bean paste"),
         e("White Chocolate Raspberry", "white choc rasp", "berry truffle", "ivory berry", "raspberry ripple white", "tuxedo berry", "velvet berry", "swirled berry", "haagen berry"),
         e("Lemon Sorbet", "limone", "citrus sorbet", "tart lemon", "italian lemon", "amalfi lemon", "zesty lemon", "lemon ice", "sicilian lemon"),
       ],
       deepCut: [
+        e("Earl Grey", "bergamot", "london fog", "black tea lavender", "tea cream", "british tea", "citrus tea", "lady grey", "afternoon tea"),
         e("Black Sesame", "kurogoma", "goma", "charcoal sesame", "roasted sesame", "grey scoop", "toasted sesame", "sesame swirl", "black seed"),
         e("Ube", "purple yam", "halaya", "filipino purple", "ube macapuno", "violet yam", "ube swirl", "yam gelato", "purple scoop"),
         e("Melona", "korean melon", "green melon", "honeydew bar", "binggrae", "cantaloupe", "rockmelon", "creamy melon", "summer melon"),
