@@ -118,7 +118,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             <h2 className="modal-title">HOW TO PLAY</h2>
             <div className="modal-body">
               <p style={{ marginTop: 0 }}>
-                Type one answer to each relationship prompt before the <strong>25-second</strong>{' '}
+                Type one answer to each relationship prompt before the <strong>60-second</strong>{' '}
                 timer runs out. Common picks float near the surface, while rarer picks sink deeper
                 into the ocean (<strong>10m per point</strong>).
               </p>

@@ -75,7 +75,7 @@ export const App: React.FC = () => {
     return () => window.clearInterval(interval);
   }, [state.phase, state.roundNumber]);
 
-  // 25-second active round timer + 3 sonar (A-A) pings spanned across the final 5s
+  // 60-second active round timer + 3 sonar (A-A) pings spanned across the final 5s
   useEffect(() => {
     if (state.phase !== 'ROUND_ACTIVE') {
       lastDangerTickRef.current = null;
@@ -417,7 +417,7 @@ export const App: React.FC = () => {
             <h2 className="modal-title">HOW TO PLAY</h2>
             <div className="modal-body">
               <p style={{ marginTop: 0 }}>
-                Type one answer before the <strong>25-second</strong> clock hits zero. Rarer picks
+                Type one answer before the <strong>60-second</strong> clock hits zero. Rarer picks
                 sink deeper (<strong>10m per point</strong>).
               </p>
               <p>
